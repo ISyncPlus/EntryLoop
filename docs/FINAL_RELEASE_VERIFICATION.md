@@ -11,13 +11,13 @@
 | Critical: development tool advisory | npm initially reported 14 affected packages: one critical and 13 moderate.                              | Compatible lockfile patches, including cross-spawn 7.1.2 and terser 5.51.4, removed the critical finding. Four moderate build-package findings remain.                                                                        |
 | Medium                              | A rejected camera consumer promise escaped the scanner callback without user feedback.                  | Failure is caught and displayed; regression verifies error feedback and stopped decoder controls. This unit test uses mocked camera plumbing.                                                                                 |
 | Medium                              | A failed replacement receiving request redisplayed the prior outgoing QR after pending state ended.     | Errors/pending work suppress outgoing codes; explicit saved-exchange selection can resume. Selection is disabled during work. Regression added.                                                                               |
-| Low | A failed manual workspace search retained its earlier result snapshot. | Clear that snapshot before searching; a real-browser injected enumeration failure now verifies that old results disappear without changing stored records. |
+| Low                                 | A failed manual workspace search retained its earlier result snapshot.                                  | Clear that snapshot before searching; a real-browser injected enumeration failure now verifies that old results disappear without changing stored records.                                                                    |
 | Low                                 | The unused demo toggled a system-resolved dark theme back to dark.                                      | Toggle uses the resolved theme; regression added. This demo is not imported by the app.                                                                                                                                       |
 | Low                                 | Organizer entry copy exposed too much implementation vocabulary; static social sharing text was absent. | Events / Check-in / Device help; nested Technical details, concise empty state and backup guidance; basic Open Graph/Twitter text metadata. Recovery errors and independent fingerprint verification remain visible/required. |
 
 The first browser run ended **83 passed, 3 failed**: both engines hit a synchronous URL assertion during asynchronous theme switching; a WebKit page also failed to load the lamp while the shared `dist` changed. Traces are retained. The URL assertion now waits for the same expected URL. A frozen source/build and dedicated port remove shared-build interference; no assertions or security checks were dropped.
 
-The later scrolling-edit run ended **85 passed, 1 failed** on an immediate image-readiness assertion. It now waits for the offline image to finish loading with a nonzero natural width. The workspace-search regression was also run against the pre-fix artifact and **failed as expected**: one stale result panel remained after the injected error. Failure traces are retained.
+The later scrolling-edit run ended **85 passed, 1 failed** on an immediate image-readiness assertion. It now waits for the offline image to finish loading with a nonzero natural width. The workspace-search regression was also run against the pre-fix artifact and **failed as expected**: one stale result panel remained after the injected error. Failure traces are retained. The first post-fix search run ended **84 passed, 2 failed** because the new test left its injected enumeration failure active during its final storage comparison; the injection now restores the original API after one failure.
 
 ## Executed verification
 
@@ -31,7 +31,22 @@ Reviewed source/config includes routing/bootstrap, domain reconciliation, Dexie/
 
 ## Performance and production configuration
 
-FINAL_PERFORMANCE
+Measured artifact `5068c4c4357e` on local desktop localhost, fresh contexts, reduced motion, no CPU/network throttling; one sample per route/engine. These timings are not a phone benchmark. Gzip below uses Node zlib default compression.
+
+| Asset                      | Raw bytes | Gzip bytes |
+| -------------------------- | --------: | ---------: |
+| `LandingPage-CTLqQWJx.js`  |    167480 |      60379 |
+| `LandingPage-DmLXoNwQ.css` |     17174 |       4082 |
+| `esm-6nV-LJEB.js`          |     26867 |       6991 |
+| `esm-BYPFX0se.js`          |    453908 |     117315 |
+| `index-DpKjbyA2.css`       |     52804 |      11356 |
+| `index-Wqx_J_aZ.js`        |    602538 |     183330 |
+
+First contentful paint: Chromium landing 144 ms / event list 96 ms; WebKit landing 156 ms / event list 109 ms. Chromium observed no long tasks in that short reduced-motion sample; WebKit does not expose that observer. Normal-motion/mobile frame/battery performance was not quantified.
+
+Actual Cache Storage held **2055363 bytes across 18 unique responses** in each engine (build manifest lists 21 entries including duplicate asset references). Local fonts loaded; both routes reloaded offline, with zero observed external asset requests or page errors in the measurement runs. Icons are actual 192×192 and 512×512 PNGs. Production build succeeds with the existing >500 kB entry-chunk warning.
+
+Deferred ZXing chunks total 480,775 raw bytes / 124,306 gzip bytes; they are absent before reader use and remain precached for first use offline. Final QR workflow timings are recorded below. Animation code stays in the lazy marketing route; pause and reduced motion are browser-tested, separate from operational QR surfaces.
 
 The landing page is lazy but still downloads the eager operational entry bundle; operational routes are not separately split. The supplied unreferenced demo retains framer-motion/lucide/next-themes install dependencies and placeholder/GIF source, outside the shipped import graph. Optional bundle/demo cleanup remains deferred; no new animation package was introduced by this audit.
 

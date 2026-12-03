@@ -53,7 +53,9 @@ test('event list uses simple guidance and keeps technical information behind Dev
     .click();
   await expect(page.getByTestId('workspace-inventory')).toContainText(profile);
   await page.evaluate(() => {
+    const original = indexedDB.databases;
     indexedDB.databases = async () => {
+      indexedDB.databases = original;
       throw new Error('Workspace search failed');
     };
   });
