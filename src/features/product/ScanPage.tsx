@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { EntryLoopDB } from '../check-in/persistence/database';
 import { trustedSnapshot } from '../security/operations';
 import { ScannerAuthority } from './ScannerAuthority';
@@ -14,6 +14,7 @@ import { OperationsLedger } from '../workbench/OperationsLedger';
 import type { CheckInRecord } from '../check-in/domain/models';
 export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
   const [view, setView] = useState('Check-in');
+  const approvalRef = useRef<HTMLDetailsElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [last, setLast] = useState<CheckInRecord | null>(null);
@@ -68,7 +69,7 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
   );
   const scanner = { id: cryptoIdentity?.scannerId ?? '' };
   const approval = (
-    <details className="scanner-approval">
+    <details className="scanner-approval" ref={approvalRef}>
       <summary>Scanner authorization and policy</summary>
       <ScannerAuthority db={db} event={event} />
     </details>
@@ -98,7 +99,22 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
           tickets without investigation.
         </p>
       )}
-      {!authorized && approval}
+      {!authorized && (
+        <p className="notice-strip">
+          This phone needs organizer approval before it can admit guests.{' '}
+          <button
+            className="text-action"
+            onClick={() => {
+              if (approvalRef.current) {
+                approvalRef.current.open = true;
+                approvalRef.current.scrollIntoView({ block: 'start' });
+              }
+            }}
+          >
+            Prepare this entrance
+          </button>
+        </p>
+      )}
       {state.conflicts.length > 0 && (
         <p className="notice-strip" role="status">
           {state.conflicts.length} tickets have conflicting admissions. Open
@@ -205,7 +221,7 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
           )}
         </div>
       )}
-      {authorized && approval}
+      {approval}
     </>
   );
 }

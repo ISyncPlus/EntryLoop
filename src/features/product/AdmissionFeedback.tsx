@@ -25,7 +25,7 @@ export function AdmissionFeedback({
   } else if (/not authorized|unauthorized|credential|enroll/i.test(error)) {
     title = 'This phone needs approval';
     next =
-      'Open Scanner authorization and policy above. Ask the organizer to approve this entrance.';
+      'Open Scanner authorization and policy. Ask the organizer to approve this entrance.';
   } else if (/unknown issued ticket|unknown ticket/i.test(error)) {
     title = 'Ticket not in this phone’s event package';
     next =
