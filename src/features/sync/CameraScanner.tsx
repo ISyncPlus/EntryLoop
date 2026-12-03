@@ -35,7 +35,13 @@ export function CameraScanner({ onPayload, disabled }: Props) {
             cancelled = true;
             current.stop();
             setActive(false);
-            void onPayload(result.getText());
+            void onPayload(result.getText()).catch((failure: unknown) => {
+              setError(
+                failure instanceof Error
+                  ? failure.message
+                  : 'QR could not be processed.',
+              );
+            });
           } else if (
             scanError &&
             !(scanError instanceof NotFoundException) &&

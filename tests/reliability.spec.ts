@@ -20,11 +20,7 @@ test('normal navigation, reloads and concurrent tabs preserve the same organizer
   const before = await nativeSnapshot(page);
   expect(before.counts.devices).toBe(0);
   expect(before.keys[0]).toMatchObject({ extractable: false, matches: true });
-  for (const name of [
-    'Events',
-    'Check-in',
-    'Events',
-  ]) {
+  for (const name of ['Events', 'Check-in', 'Events']) {
     await page.getByRole('link', { name, exact: true }).click();
     await expect(page.getByTestId('workspace-context')).toContainText(
       'organizer',
@@ -86,9 +82,8 @@ test('the public root is the landing page, explicit profiles open storage, and b
     page.getByText('No events saved here yet.', { exact: true }),
   ).toBeVisible();
   await page.getByText('Device help', { exact: true }).click();
-  await page
-    .getByRole('button', { name: 'Find other workspaces in this browser' })
-    .click();
+  await page.getByText('Technical details', { exact: true }).click();
+  await page.getByRole('button', { name: 'Find saved workspaces' }).click();
   await expect(page.getByTestId('workspace-inventory')).toContainText('main');
   expect((await nativeSnapshot(page, 'main')).counts.events).toBe(1);
   expect((await nativeSnapshot(page)).counts.events).toBe(0);

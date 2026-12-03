@@ -239,7 +239,7 @@ function StorageTools({
         ability to issue tickets or check guests in on another device.
       </p>
       <details>
-        <summary>Send a technical report</summary>
+        <summary>Download a technical report</summary>
         <button
           disabled={busy}
           onClick={() =>
