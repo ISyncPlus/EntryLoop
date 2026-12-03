@@ -181,7 +181,9 @@ test('stored operations and cached shell survive a real browser process restart'
   });
   try {
     const page = await second.newPage();
-    await page.goto('http://127.0.0.1:4173/dev/workbench?scanner=restart');
+    await page.goto(
+      `${process.env.ENTRYLOOP_TEST_ORIGIN ?? 'http://127.0.0.1:4173'}/dev/workbench?scanner=restart`,
+    );
     await expect(page.getByTestId('operations')).toHaveText('1');
     await expect(page.getByTestId('scanner-id')).toHaveText(scannerId);
   } finally {

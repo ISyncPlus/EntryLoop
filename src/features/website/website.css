@@ -105,6 +105,8 @@
   padding: 10px 0;
   min-height: 44px;
   font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
   border: 0;
   background: none;
   color: inherit;
@@ -686,6 +688,12 @@
   align-items: center;
   min-height: 44px;
   font-size: 14px;
+  color: #c6d5c7;
+}
+.footer-links .motion-control {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #c6d5c7;
 }
 .footer-giant-bg-text {

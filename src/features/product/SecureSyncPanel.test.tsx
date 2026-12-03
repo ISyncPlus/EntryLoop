@@ -65,3 +65,34 @@ it('blocks exchange actions and codes when saved-session storage cannot be read'
   ).not.toBeInTheDocument();
   expect(screen.queryByTestId('unit-qr')).not.toBeInTheDocument();
 });
+it('keeps the prior QR hidden when a replacement request fails', async () => {
+  const f = await opticalFixtures(),
+    request = parseFrame(JSON.stringify(f.messages.request));
+  if (request.k !== 'request') throw new Error('Expected request fixture');
+  vi.mocked(useLiveData).mockReturnValue({
+    data: {
+      sessions: [],
+      session: {
+        id: request.q,
+        eventId: f.event,
+        direction: 'request',
+        request,
+        frames: {},
+      },
+      status: '',
+    },
+    error: '',
+  });
+  vi.mocked(startReceive).mockRejectedValue(
+    new Error('Request could not be saved'),
+  );
+  render(<SecureSyncPanel db={{} as EntryLoopDB} eventId={f.event} />);
+  expect(screen.getByTestId('unit-qr')).toBeVisible();
+  await userEvent
+    .setup()
+    .click(screen.getByRole('button', { name: 'Start receiving' }));
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'Request could not be saved',
+  );
+  expect(screen.queryByTestId('unit-qr')).not.toBeInTheDocument();
+});

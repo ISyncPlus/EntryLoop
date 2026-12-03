@@ -81,7 +81,7 @@ test('the public root is the landing page, explicit profiles open storage, and b
   await expect(
     page.getByText('No events saved here yet.', { exact: true }),
   ).toBeVisible();
-  await page.getByText('Device help', { exact: true }).click();
+  await page.locator('#workspace-storage > summary').click();
   await page.getByText('Technical details', { exact: true }).click();
   await page.getByRole('button', { name: 'Find saved workspaces' }).click();
   await expect(page.getByTestId('workspace-inventory')).toContainText('main');

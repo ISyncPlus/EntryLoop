@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { SCHEMAS } from '../src/features/storage/schema';
-export const base = 'http://127.0.0.1:4173';
+export const base =
+  process.env.ENTRYLOOP_TEST_ORIGIN ?? 'http://127.0.0.1:4173';
 export async function cacheApp(page: Page, url = base + '/?scanner=organizer') {
   await page.goto(url);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

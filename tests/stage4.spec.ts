@@ -255,7 +255,7 @@ test('Stage 4 major screens remain readable in both themes at four widths and 20
     .getByRole('button', { name: 'Use light mode', exact: true })
     .click();
   expect(page.url()).toContain(`scanner=${profile}`);
-  expect(page.url()).toContain('theme=light');
+  await expect(page).toHaveURL(/theme=light/);
   await expect(
     page.getByRole('tab', { name: 'Guest list', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
@@ -268,7 +268,7 @@ test('recovery disclosure opens with the keyboard and reduced motion does not hi
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await cacheApp(page, '/?scanner=stage4-keyboard');
   const storage = page.locator('#workspace-storage');
-  await storage.locator('summary').focus();
+  await storage.locator(':scope > summary').focus();
   await page.keyboard.press('Space');
   await expect(storage).toHaveAttribute('open', '');
   await expect(

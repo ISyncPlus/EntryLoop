@@ -80,7 +80,7 @@ export function SecureSyncPanel({
   if (!data) return <LoadingState>Opening saved exchanges…</LoadingState>;
   const session = data?.session;
   const queue = session ? outgoingFrames(session, resend) : [];
-  const current = busy ? '' : special || queue[index]?.text || '';
+  const current = busy || error ? '' : special || queue[index]?.text || '';
   const missing =
     session?.direction === 'incoming' ? missingIndices(session) : [];
   return (
@@ -124,8 +124,10 @@ export function SecureSyncPanel({
         Resume saved exchange
         <select
           aria-label="Resume saved exchange"
+          disabled={busy}
           value={id}
           onChange={(e) => {
+            setError('');
             setId(e.target.value);
             setIndex(0);
             setSpecial('');

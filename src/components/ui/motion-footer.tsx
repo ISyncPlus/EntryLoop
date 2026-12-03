@@ -88,10 +88,12 @@ export function CinematicFooter({
   organizerHref,
   staffHref,
   paused,
+  onToggleMotion,
 }: {
   organizerHref: string;
   staffHref: string;
   paused: boolean;
+  onToggleMotion: () => void;
 }) {
   const wrapper = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -162,6 +164,13 @@ export function CinematicFooter({
           <a href="#offline">Installation & offline use</a>
           <a href="#trust">Data & recovery</a>
           <a href="#questions">Questions & help</a>
+          <button
+            className="motion-control"
+            aria-pressed={paused}
+            onClick={onToggleMotion}
+          >
+            {paused ? 'Enable motion' : 'Pause motion'}
+          </button>
         </nav>
       </div>
       <div className="footer-giant-bg-text" aria-hidden="true">

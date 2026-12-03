@@ -182,7 +182,10 @@ test('enrollment images downloaded by the app and actual responsive screenshots 
     });
     try {
       const page = await context.newPage();
-      await cacheApp(page, 'http://127.0.0.1:4173/?scanner=qr-organizer');
+      await cacheApp(
+        page,
+        `${process.env.ENTRYLOOP_TEST_ORIGIN ?? 'http://127.0.0.1:4173'}/?scanner=qr-organizer`,
+      );
       await createIssued(page, 'qr-organizer');
       await page
         .getByRole('tab', { name: 'Scanner devices', exact: true })

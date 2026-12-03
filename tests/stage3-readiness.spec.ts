@@ -3,14 +3,19 @@ import { readFile, writeFile, mkdir, symlink } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { resolve, join } from 'node:path';
-import { cacheApp, createIssued } from './reliability-helpers';
+import { cacheApp, createIssued, base } from './reliability-helpers';
 const execute = promisify(execFile);
 test('build identity, safe diagnostics, direct routes and first-use lazy QR decoding work offline', async ({
   page,
   browserName,
 }, info) => {
-  await cacheApp(page, 'http://127.0.0.1:4173/?scanner=readiness');
-  const build = JSON.parse(await readFile('dist/build-info.json', 'utf8')) as {
+  await cacheApp(page, base + '/?scanner=readiness');
+  const build = JSON.parse(
+    await readFile(
+      `${process.env.ENTRYLOOP_TEST_DIST ?? 'dist'}/build-info.json`,
+      'utf8',
+    ),
+  ) as {
     build: string;
     revision: string;
     dirty: boolean | null;
@@ -25,7 +30,10 @@ test('build identity, safe diagnostics, direct routes and first-use lazy QR deco
   await createIssued(page, 'readiness');
   const storage = page.locator('#workspace-storage');
   if ((await storage.getAttribute('open')) === null)
-    await storage.locator('summary').click();
+    await storage.locator(':scope > summary').click();
+  await storage
+    .getByText('Download a technical report', { exact: true })
+    .click();
   const download = page.waitForEvent('download');
   await page
     .getByRole('button', { name: 'Download read-only storage diagnostic' })

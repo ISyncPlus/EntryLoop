@@ -7,7 +7,7 @@ import {
 } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import QRCode from 'qrcode';
-const base = 'http://127.0.0.1:4173';
+const base = process.env.ENTRYLOOP_TEST_ORIGIN ?? 'http://127.0.0.1:4173';
 async function cached(page: Page, path = '/?scanner=organizer') {
   await page.goto(base + path);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

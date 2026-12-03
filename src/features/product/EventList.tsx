@@ -32,7 +32,7 @@ export function EventList({
     <>
       <div className="workspace-heading">
         <div>
-          <h1>{scanner ? 'Event check-in' : 'Your events'}</h1>
+          <h1>{scanner ? 'Check-in' : 'Your events'}</h1>
           <p>
             {scanner
               ? 'Prepare your phone, then welcome guests — even without internet.'
@@ -110,7 +110,7 @@ export function EventList({
                 </h2>
                 <p>
                   {scanner
-                    ? 'Import an event package from the organizer, confirm their key, then check signed tickets without a server.'
+                    ? 'Get the event file from your organizer. Confirm it came from them, then ask them to approve this phone.'
                     : 'Your saved events will appear here. Missing an event? Open Device help below before creating another.'}
                 </p>
                 {!scanner && (

@@ -144,7 +144,7 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
               const viewTransition = (
                 document as Document & {
                   startViewTransition?: (callback: () => void) => {
-                    finished: Promise<void>;
+                    ready: Promise<void>;
                   };
                 }
               ).startViewTransition;
@@ -155,23 +155,41 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
                 applyTheme();
                 return;
               }
-              const root = document.documentElement;
-              root.style.setProperty(
-                '--theme-transition-x',
-                `${event.clientX}px`,
-              );
-              root.style.setProperty(
-                '--theme-transition-y',
-                `${event.clientY}px`,
-              );
               const transition = viewTransition.call(document, applyTheme);
-              const clearTransitionOrigin = () => {
-                root.style.removeProperty('--theme-transition-x');
-                root.style.removeProperty('--theme-transition-y');
-              };
-              void transition.finished.then(
-                clearTransitionOrigin,
-                clearTransitionOrigin,
+              const x = event.clientX;
+              const y = event.clientY;
+              const button = event.currentTarget.getBoundingClientRect();
+              const startRadius =
+                Math.hypot(
+                  Math.max(Math.abs(x - button.left), Math.abs(button.right - x)),
+                  Math.max(Math.abs(y - button.top), Math.abs(button.bottom - y)),
+                ) + 1;
+              const radius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y),
+              );
+              void transition.ready.then(
+                () => {
+                  document.documentElement.animate(
+                    {
+                      clipPath: [
+                        `circle(${startRadius}px at ${x}px ${y}px)`,
+                        `circle(${radius}px at ${x}px ${y}px)`,
+                      ],
+                    },
+                    {
+                      duration: 680,
+                      easing: 'ease-in-out',
+                      pseudoElement: '::view-transition-new(root)',
+                    },
+                  );
+                },
+                (failure: unknown) => {
+                  console.warn(
+                    'Theme changed without its transition animation.',
+                    failure,
+                  );
+                },
               );
             }}
           >
