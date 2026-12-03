@@ -67,6 +67,12 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
     !snapshot.policy.revokedScanners.includes(credential.d),
   );
   const scanner = { id: cryptoIdentity?.scannerId ?? '' };
+  const approval = (
+    <details className="scanner-approval">
+      <summary>Scanner authorization and policy</summary>
+      <ScannerAuthority db={db} event={event} />
+    </details>
+  );
   return (
     <>
       <a className="back-link" href={href('/scan')}>
@@ -92,10 +98,7 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
           tickets without investigation.
         </p>
       )}
-      <details className="scanner-approval">
-        <summary>Scanner authorization and policy</summary>
-        <ScannerAuthority db={db} event={event} />
-      </details>
+      {!authorized && approval}
       {state.conflicts.length > 0 && (
         <p className="notice-strip" role="status">
           {state.conflicts.length} tickets have conflicting admissions. Open
@@ -202,6 +205,7 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
           )}
         </div>
       )}
+      {authorized && approval}
     </>
   );
 }

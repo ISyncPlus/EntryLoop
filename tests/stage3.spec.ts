@@ -31,6 +31,9 @@ async function incoming(area: Locator, image: Buffer) {
 }
 async function openScan(page: Page, id: string, profile: string) {
   await page.goto(base + `/scan/${id}?scanner=${profile}`);
+  await page
+    .getByText('Entrance totals & device details', { exact: true })
+    .click();
   await expect(page.getByTestId('real-operations')).toBeVisible();
 }
 async function enterSync(page: Page) {

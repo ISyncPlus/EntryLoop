@@ -2124,3 +2124,25 @@
     padding: 20px 16px;
   }
 }
+.product-app[data-experience='staff'] .scan-count-line {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.product-app[data-experience='staff'] .gate-layout + .scanner-approval {
+  max-width: 700px;
+  margin: 12px auto 0;
+}
+@media (max-width: 600px) {
+  .product-app .event-metrics > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .product-app .event-metrics span {
+    font-size: 12px;
+  }
+  .product-app .event-metrics strong {
+    font-size: 22px;
+  }
+}
