@@ -69,6 +69,7 @@ if (Boolean(certPath) !== Boolean(keyPath))
     'Set both ENTRYLOOP_TLS_CERT and ENTRYLOOP_TLS_KEY for local HTTPS.',
   );
 export default defineConfig({
+  optimizeDeps: { entries: ['index.html'] },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   define: {
     __ENTRYLOOP_BUILD_ID__: JSON.stringify(buildId),
