@@ -86,3 +86,7 @@ Technical motion reference: [GSAP matchMedia](<https://gsap.com/docs/v3/GSAP/gsa
 ## Design component batch 01 — December 3, 2026
 
 The user supplied the overhead lamp and cinematic footer component references. Codex adapted the lamp's lighting idea into a marketing-only native CSS/GSAP component and refined EntryLoop's prior footer adaptation using the installed design-taste-frontend and Ponytail skills. No Framer Motion or other package was added. Existing GSAP terms and local IBM Plex Sans attribution remain applicable. The supplied references are not evidence of hackathon or third-party licensing approval; no such approval is claimed.
+
+## Skiper UI theme toggle
+
+The EntryLoop theme transition is an original, local implementation informed by [Skiper UI's theme toggle, component 26](https://skiper-ui.com/v1/skiper26). The source component credits Skiper UI and its inspiration, rudrodip's theme-toggle-effect; those attributions are retained here. EntryLoop uses its existing URL-based theme state and native View Transitions API, without importing the demo, its GIFs, or its theme provider.

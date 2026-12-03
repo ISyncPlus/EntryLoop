@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { EntryLoopDB } from '../check-in/persistence/database';
 import { EventList } from './EventList';
 import { EventForm } from './EventForm';
@@ -126,16 +127,52 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
         <div className="topbar-right">
           <span className="network-state">
             <i className={offline ? 'offline-dot' : ''} />
-            {offline ? 'Offline' : 'Online'} · local data
+            {offline ? 'Offline' : 'Online'}
           </span>
           <button
             className="theme-toggle"
+            data-dark={dark}
             aria-label={dark ? 'Use light mode' : 'Use dark mode'}
-            onClick={() => {
-              const url = new URL(window.location.href);
-              url.searchParams.set('theme', dark ? 'light' : 'dark');
-              window.history.replaceState(null, '', url);
-              setDark((value) => !value);
+            onClick={(event) => {
+              const nextDark = !dark;
+              const applyTheme = () => {
+                const url = new URL(window.location.href);
+                url.searchParams.set('theme', nextDark ? 'dark' : 'light');
+                window.history.replaceState(null, '', url);
+                flushSync(() => setDark(nextDark));
+              };
+              const viewTransition = (
+                document as Document & {
+                  startViewTransition?: (callback: () => void) => {
+                    finished: Promise<void>;
+                  };
+                }
+              ).startViewTransition;
+              const reducedMotion =
+                window.matchMedia?.('(prefers-reduced-motion: reduce)')
+                  .matches ?? false;
+              if (!viewTransition || reducedMotion) {
+                applyTheme();
+                return;
+              }
+              const root = document.documentElement;
+              root.style.setProperty(
+                '--theme-transition-x',
+                `${event.clientX}px`,
+              );
+              root.style.setProperty(
+                '--theme-transition-y',
+                `${event.clientY}px`,
+              );
+              const transition = viewTransition.call(document, applyTheme);
+              const clearTransitionOrigin = () => {
+                root.style.removeProperty('--theme-transition-x');
+                root.style.removeProperty('--theme-transition-y');
+              };
+              void transition.finished.then(
+                clearTransitionOrigin,
+                clearTransitionOrigin,
+              );
             }}
           >
             <Icon name={dark ? 'sun' : 'moon'} />{' '}
@@ -147,22 +184,22 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
         <nav className="app-nav" aria-label="Main navigation">
           <div>
             <a href={href('/')} aria-current={!scan ? 'page' : undefined}>
-              <Icon name="events" /> Organizer workspace
+              <Icon name="events" /> Events
             </a>
             <a href={href('/scan')} aria-current={scan ? 'page' : undefined}>
-              <Icon name="scan" /> Event check-in
+              <Icon name="scan" /> Check-in
             </a>
           </div>
           <div className="nav-bottom">
             <div className="cache-state">
               <span className={cached ? 'cache-dot ready' : 'cache-dot'} />
               <strong>
-                {cached ? 'App resources cached' : 'Cache not ready'}
+                {cached ? 'App saved for offline use' : 'Preparing offline use'}
               </strong>
               <p>
                 {cached
-                  ? 'Verify a normal offline reload before event day.'
-                  : 'Use the production build and wait for service-worker control.'}
+                  ? 'Try reopening the app without internet before your event.'
+                  : 'Keep the app open while connected, then test it without internet.'}
               </p>
             </div>
             <a
@@ -174,14 +211,14 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
                 if (tools) tools.open = true;
               }}
             >
-              <Icon name="help" /> Device & recovery help
+              <Icon name="help" /> Device help
             </a>
           </div>
         </nav>
         <main id="main-content" className="product-main">
           <AppUpdateNotice />
           <p className="workspace-context" data-testid="workspace-context">
-            Saved in this browser · Workspace:{' '}
+            Saved in this browser ·{' '}
             <strong>{db.name.replace('entryloop-v1-', '')}</strong>{' '}
             <span className="context-build">
               · build <code>{BUILD_ID}</code>
@@ -200,7 +237,7 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
       </div>
       <footer className="product-footer">
         <a href={href('/welcome')}>About EntryLoop</a>
-        <span>Stored on this device. No cloud backup.</span>
+        <span>Saved on this device only.</span>
         <details>
           <summary>Advanced tools</summary>
           <a href={href('/dev/workbench')}>Development workbench</a>

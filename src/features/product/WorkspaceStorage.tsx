@@ -20,8 +20,7 @@ export function WorkspaceStorage({
   const query = useCallback(() => workspaceHealth(db), [db]);
   const { data, error } = useLiveData(query);
   if (error) return <StorageFailure error={error} database={db.name} />;
-  if (!data)
-    return <p role="status">Checking stored events and signing identities…</p>;
+  if (!data) return <p role="status">Checking your saved events…</p>;
   return (
     <>
       {data.issues.length ? (
@@ -94,110 +93,111 @@ function StorageTools({
       className="workspace-storage"
       open={health.issues.length > 0}
     >
-      <summary>Storage context and recovery</summary>
-      <dl>
-        <div>
-          <dt>Workspace</dt>
-          <dd data-testid="storage-profile">{profile}</dd>
-        </div>
-        <div>
-          <dt>Database</dt>
-          <dd>
-            <code>{db.name}</code>
-          </dd>
-        </div>
-        <div>
-          <dt>Origin</dt>
-          <dd>
-            <code>{window.location.origin}</code>
-          </dd>
-        </div>
-        <div>
-          <dt>Build / Dexie schema</dt>
-          <dd>
-            <code data-testid="build-id">{BUILD_ID}</code> / {db.verno} (native
-            IndexedDB {db.verno * 10})
-          </dd>
-        </div>
-        <div>
-          <dt>Source revision</dt>
-          <dd data-testid="source-revision">
-            {SOURCE_REVISION} ·{' '}
-            {SOURCE_DIRTY === null
-              ? 'working tree unknown'
-              : SOURCE_DIRTY
-                ? 'modified checkout'
-                : 'clean checkout'}
-          </dd>
-        </div>
-        <div>
-          <dt>Local events</dt>
-          <dd>
-            {health.organizerCount} organizer · {health.scannerCount}{' '}
-            scanner-only
-          </dd>
-        </div>
-        <div>
-          <dt>Storage persistence</dt>
-          <dd>{persistence}</dd>
-        </div>
-      </dl>
+      <summary>Device help</summary>
       <p>
-        Only this browser/profile and origin can access these records. Database
-        profiles such as main and organizer are separate workspaces, not staff
-        permissions. A different browser, private window, origin or
-        installed-app partition may have different storage.
+        Your events are saved in this browser only. They are not backed up
+        online.
       </p>
       <p>
-        If an event is missing, do not clear site data or create a replacement
-        as a recovery step. Check the original workspace and saved package/event
-        ID. This page cannot discover another browser’s or device’s storage.
+        Missing an event? Return to the browser and website address you used to
+        create it. Don’t clear browser data or create a replacement event while
+        looking for it.
       </p>
-      <button
-        disabled={busy}
-        onClick={() =>
-          void run(async () => {
-            setInventory(await workspaceInventory());
-          })
-        }
-      >
-        Find other workspaces in this browser
-      </button>
-      {inventory && (
-        <div data-testid="workspace-inventory">
-          {inventory.length ? (
-            <ul>
-              {inventory.map((item) => (
-                <li key={item.name}>
-                  <a
-                    href={workspaceUrl(
-                      '/',
-                      item.profile,
-                      window.location.search,
-                    )}
-                  >
-                    Open workspace {item.profile}
-                  </a>{' '}
-                  ·{' '}
-                  {item.snapshot
-                    ? item.snapshot.counts.events === undefined
-                      ? 'Legacy schema has no events table'
-                      : `${item.snapshot.counts.events} event rows`
-                    : 'Database disappeared during inspection; no count available'}{' '}
-                  · {item.snapshot?.counts.signingKeys ?? 'unknown'} signing-key
-                  entries · native version{' '}
-                  {item.snapshot?.version ?? 'not present'}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>
-              No workspace remains detectable in this browser context. That
-              alone cannot establish what happened to previous data.
-            </p>
-          )}
-        </div>
-      )}
+      <details open={health.issues.length > 0}>
+        <summary>Technical details</summary>
+        <dl>
+          <div>
+            <dt>Workspace</dt>
+            <dd data-testid="storage-profile">{profile}</dd>
+          </div>
+          <div>
+            <dt>Database</dt>
+            <dd>
+              <code>{db.name}</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Origin</dt>
+            <dd>
+              <code>{window.location.origin}</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Build / Dexie schema</dt>
+            <dd>
+              <code data-testid="build-id">{BUILD_ID}</code> / {db.verno}{' '}
+              (native IndexedDB {db.verno * 10})
+            </dd>
+          </div>
+          <div>
+            <dt>Source revision</dt>
+            <dd data-testid="source-revision">
+              {SOURCE_REVISION} ·{' '}
+              {SOURCE_DIRTY === null
+                ? 'working tree unknown'
+                : SOURCE_DIRTY
+                  ? 'modified checkout'
+                  : 'clean checkout'}
+            </dd>
+          </div>
+          <div>
+            <dt>Local events</dt>
+            <dd>
+              {health.organizerCount} organizer · {health.scannerCount}{' '}
+              scanner-only
+            </dd>
+          </div>
+          <div>
+            <dt>Storage persistence</dt>
+            <dd>{persistence}</dd>
+          </div>
+        </dl>
+        <button
+          disabled={busy}
+          onClick={() =>
+            void run(async () => {
+              setInventory(await workspaceInventory());
+            })
+          }
+        >
+          Find saved workspaces
+        </button>
+        {inventory && (
+          <div data-testid="workspace-inventory">
+            {inventory.length ? (
+              <ul>
+                {inventory.map((item) => (
+                  <li key={item.name}>
+                    <a
+                      href={workspaceUrl(
+                        '/',
+                        item.profile,
+                        window.location.search,
+                      )}
+                    >
+                      Open workspace {item.profile}
+                    </a>{' '}
+                    ·{' '}
+                    {item.snapshot
+                      ? item.snapshot.counts.events === undefined
+                        ? 'Legacy schema has no events table'
+                        : `${item.snapshot.counts.events} event rows`
+                      : 'Database disappeared during inspection; no count available'}{' '}
+                    · {item.snapshot?.counts.signingKeys ?? 'unknown'}{' '}
+                    signing-key entries · native version{' '}
+                    {item.snapshot?.version ?? 'not present'}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                No workspace remains detectable in this browser context. That
+                alone cannot establish what happened to previous data.
+              </p>
+            )}
+          </div>
+        )}
+      </details>
       <button
         disabled={busy || !navigator.storage?.persist}
         onClick={() =>
@@ -208,11 +208,11 @@ function StorageTools({
           })
         }
       >
-        Request storage persistence
+        Ask browser to keep event data
       </button>
       <p>
-        Persistence can reduce automatic eviction risk. It cannot prevent user
-        deletion, device loss or every browser/storage failure.
+        This may help your browser keep the data. It cannot protect against
+        clearing browser data, losing the device or every storage failure.
       </p>
       <button
         disabled={busy}
@@ -231,41 +231,43 @@ function StorageTools({
           })
         }
       >
-        Download recoverable records (no keys)
+        Save a records backup
       </button>
       <p>
-        This local file contains attendee information, issued ticket tokens and
-        public signed records. Store it securely. It contains no organizer or
-        scanner private keys, cannot restore signing authority, and is not an
-        automatic trusted restore package.
+        This file includes guest names, emails and tickets. Keep it private. It
+        does not contain your private signing keys and cannot restore your
+        ability to issue tickets or check guests in on another device.
       </p>
-      <button
-        disabled={busy}
-        onClick={() =>
-          void run(async () => {
-            const entries = await workspaceInventory();
-            downloadText(
-              'entryloop-storage-diagnostic.json',
-              JSON.stringify(
-                {
-                  origin: window.location.origin,
-                  workspace: profile,
-                  build: BUILD_ID,
-                  revision: SOURCE_REVISION,
-                  dirty: SOURCE_DIRTY,
-                  health,
-                  workspaces: entries,
-                },
-                null,
-                2,
-              ),
-              'application/json',
-            );
-          })
-        }
-      >
-        Download read-only storage diagnostic
-      </button>
+      <details>
+        <summary>Send a technical report</summary>
+        <button
+          disabled={busy}
+          onClick={() =>
+            void run(async () => {
+              const entries = await workspaceInventory();
+              downloadText(
+                'entryloop-storage-diagnostic.json',
+                JSON.stringify(
+                  {
+                    origin: window.location.origin,
+                    workspace: profile,
+                    build: BUILD_ID,
+                    revision: SOURCE_REVISION,
+                    dirty: SOURCE_DIRTY,
+                    health,
+                    workspaces: entries,
+                  },
+                  null,
+                  2,
+                ),
+                'application/json',
+              );
+            })
+          }
+        >
+          Download read-only storage diagnostic
+        </button>
+      </details>
       <Feedback error={error} />
     </details>
   );

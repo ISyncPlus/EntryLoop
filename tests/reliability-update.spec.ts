@@ -136,7 +136,7 @@ test('two actual production builds and a waiting service-worker update preserve 
     await page.goto(origin + `/events/${id}?scanner=organizer`);
     await expect(page.getByTestId('issued-count')).toHaveText('3');
     await page
-      .getByText('Storage context and recovery', { exact: true })
+      .getByText('Device help', { exact: true })
       .click();
     await expect(page.getByTestId('build-id')).toHaveText(
       'reliability-build-B',

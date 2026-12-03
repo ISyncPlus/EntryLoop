@@ -111,11 +111,11 @@ export function EventList({
                 <p>
                   {scanner
                     ? 'Import an event package from the organizer, confirm their key, then check signed tickets without a server.'
-                    : 'Nothing is saved in this browser workspace yet. If you created an event before, open Storage context and recovery below before making another. Your event may be in a different browser or workspace.'}
+                    : 'Your saved events will appear here. Missing an event? Open Device help below before creating another.'}
                 </p>
                 {!scanner && (
                   <a className="button primary" href={href('/events/new')}>
-                    Create an event in this workspace
+                    Create your first event
                   </a>
                 )}
               </div>
@@ -129,13 +129,12 @@ export function EventList({
         <PackageImport db={db} />
       ) : (
         <aside className="local-note">
-          <h2>Built for the moment the network isn’t.</h2>
+          <h2>Keep your events safe</h2>
           <p>
-            Events, guest lists and signing keys live in this browser. Prepare
-            your scanners before going offline, and keep this organizer device’s
-            data safe.
+            Your events and guest lists are saved in this browser only. Use the
+            same browser to return to them, and don’t clear its data.
           </p>
-          <a href={href('/scan')}>Prepare a scanner</a>
+          <a href={href('/scan')}>Set up an entrance phone</a>
         </aside>
       )}
     </>

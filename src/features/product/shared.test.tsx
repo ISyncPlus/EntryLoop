@@ -53,7 +53,7 @@ describe('read failure and query lifecycle boundaries', () => {
       screen.queryByText('No events saved here yet.'),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByText('Create an event in this workspace'),
+      screen.queryByText('Create your first event'),
     ).not.toBeInTheDocument();
     expect(await db.events.count()).toBe(1);
   });
@@ -70,7 +70,7 @@ describe('read failure and query lifecycle boundaries', () => {
       'Synthetic read failure',
     );
     expect(
-      screen.queryByText('Create an event in this workspace'),
+      screen.queryByText('Create your first event'),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByText('No events saved here yet.'),

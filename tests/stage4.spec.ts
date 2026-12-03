@@ -273,7 +273,7 @@ test('recovery disclosure opens with the keyboard and reduced motion does not hi
   await expect(storage).toHaveAttribute('open', '');
   await expect(
     page.getByRole('button', {
-      name: 'Download recoverable records (no keys)',
+      name: 'Save a records backup',
       exact: true,
     }),
   ).toBeVisible();

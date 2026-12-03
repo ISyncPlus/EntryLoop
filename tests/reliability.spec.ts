@@ -21,9 +21,9 @@ test('normal navigation, reloads and concurrent tabs preserve the same organizer
   expect(before.counts.devices).toBe(0);
   expect(before.keys[0]).toMatchObject({ extractable: false, matches: true });
   for (const name of [
-    'Organizer workspace',
-    'Event check-in',
-    'Organizer workspace',
+    'Events',
+    'Check-in',
+    'Events',
   ]) {
     await page.getByRole('link', { name, exact: true }).click();
     await expect(page.getByTestId('workspace-context')).toContainText(
@@ -85,7 +85,7 @@ test('the public root is the landing page, explicit profiles open storage, and b
   await expect(
     page.getByText('No events saved here yet.', { exact: true }),
   ).toBeVisible();
-  await page.getByText('Storage context and recovery', { exact: true }).click();
+  await page.getByText('Device help', { exact: true }).click();
   await page
     .getByRole('button', { name: 'Find other workspaces in this browser' })
     .click();
@@ -270,7 +270,7 @@ test('unexpected storage read failure is actionable and never an empty organizer
     broken.getByText('No events saved here yet.', { exact: true }),
   ).toHaveCount(0);
   await expect(
-    broken.getByRole('link', { name: 'Create an event in this workspace' }),
+    broken.getByRole('link', { name: 'Create your first event' }),
   ).toHaveCount(0);
   expect(await nativeSnapshot(page)).toEqual(before);
 });
@@ -329,7 +329,7 @@ test('orphaned data triggers recovery review and key-free backup instead of firs
   const waiting = page.waitForEvent('download');
   await page
     .getByRole('button', {
-      name: 'Download recoverable records (no keys)',
+      name: 'Save a records backup',
       exact: true,
     })
     .click();
