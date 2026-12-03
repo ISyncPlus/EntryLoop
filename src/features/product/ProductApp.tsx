@@ -97,6 +97,16 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
           </div>
         </div>
         <section className="create-event-sheet">
+          <div className="create-event-intro" aria-hidden="true">
+            <span>AN ENTRYLOOP EVENT</span>
+            <div className="invitation-art">
+              <i />
+              <i />
+              <i />
+            </div>
+            <strong>Every great gathering starts somewhere.</strong>
+            <p>Make a little room for your next big moment.</p>
+          </div>
           <EventForm db={db} />
         </section>
       </>

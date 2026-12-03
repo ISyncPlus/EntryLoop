@@ -91,8 +91,13 @@ export function EventList({
             </div>
           ) : (
             <div className="empty-state">
-              <div className="empty-ticket">
-                <span>EntryLoop</span>
+              <div className="empty-ticket" aria-hidden="true">
+                <span>ENTRYLOOP · AN INVITATION</span>
+                <div className="invitation-art">
+                  <i />
+                  <i />
+                  <i />
+                </div>
                 <strong>
                   {scanner ? 'No prepared events' : 'The room is yours.'}
                 </strong>

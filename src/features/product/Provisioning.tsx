@@ -142,15 +142,20 @@ export function PackageImport({ db }: { db: EntryLoopDB }) {
   }
   return (
     <section className="package-import" aria-labelledby="import-event-title">
+      <span className="setup-eyebrow">ENTRANCE SETUP · STEP 1 OF 2</span>
       <h2 id="import-event-title">Prepare this scanner</h2>
       <p>
         Import the organizer’s event package. Your device receives verification
         data, never the signing key or guest list.
       </p>
       <label className="file-label">
+        <span aria-hidden="true" className="file-symbol">
+          ↗
+        </span>
         Choose event package
         <input
           type="file"
+          aria-label="Choose event package"
           accept=".json,application/json"
           disabled={busy}
           onChange={(e) => {
@@ -163,6 +168,10 @@ export function PackageImport({ db }: { db: EntryLoopDB }) {
           }}
         />
       </label>
+      <p className="setup-next">
+        Next: confirm the organizer’s fingerprint and request approval for this
+        phone.
+      </p>
       {preview && (
         <div className="package-review">
           <h3>{preview.package.event.name}</h3>

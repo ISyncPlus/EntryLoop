@@ -2161,3 +2161,327 @@
     font-size: 22px;
   }
 }
+
+/* Operational identity: the printed invitation, carried into each task. */
+.product-app {
+  --ground: #f8f5ef;
+  --surface: #fffefa;
+  --raised: #eee9df;
+  --line: #ded8cd;
+  --ink: #272720;
+  --muted: #615f55;
+  --accent: #214f43;
+  --control: #8c8b7f;
+}
+.product-app[data-theme='dark'] {
+  --ground: #18191b;
+  --surface: #242527;
+  --raised: #303131;
+  --line: #454441;
+  --ink: #f5f0e7;
+  --muted: #c6bfb3;
+  --accent: #b8dfc8;
+  --action-ink: #17271f;
+  --control: #969188;
+}
+.product-app .product-wordmark {
+  font-weight: 700;
+  letter-spacing: -1.8px;
+}
+.product-app .workspace-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+.product-app .workspace-heading p {
+  font-size: 16px;
+}
+.product-app .empty-state:not(.compact) {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+  padding: clamp(24px, 4vw, 56px);
+  background: #eae5d9;
+}
+.product-app[data-theme='dark'] .empty-state:not(.compact) {
+  background: #2b2928;
+}
+.product-app .empty-ticket {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f9f2df;
+  color: #273a30;
+  border-radius: 3px;
+}
+.product-app .empty-ticket > span {
+  color: #506154;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.product-app .empty-ticket strong {
+  position: relative;
+  z-index: 1;
+  max-width: 230px;
+  color: #273a30;
+  font:
+    400 clamp(32px, 3.4vw, 50px)/1 Georgia,
+    serif;
+  letter-spacing: -1.5px;
+}
+.invitation-art {
+  position: absolute;
+  inset: 34px -20px 20px 38%;
+  pointer-events: none;
+}
+.invitation-art i {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border: 1px solid #638979;
+  border-radius: 50%;
+}
+.invitation-art i:nth-child(1) {
+  top: 0;
+  left: 0;
+  background: #b8cfb4;
+}
+.invitation-art i:nth-child(2) {
+  top: 25%;
+  left: 25%;
+  background: #e8a887;
+  mix-blend-mode: multiply;
+}
+.invitation-art i:nth-child(3) {
+  top: 50%;
+  left: 0;
+  background: #e9d890;
+  mix-blend-mode: multiply;
+}
+.product-app .empty-state h2 {
+  font:
+    400 clamp(28px, 3vw, 42px)/1.1 Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.product-app .event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+.product-app .event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.product-app .event-date-stub {
+  min-height: 145px;
+  padding: 24px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  background: #c7d6bd;
+  color: #253c2f;
+}
+.product-app .event-card:nth-child(3n + 2) .event-date-stub {
+  background: #e6b8a2;
+}
+.product-app .event-card:nth-child(3n) .event-date-stub {
+  background: #e8daa9;
+}
+.product-app .event-date-stub strong {
+  font:
+    400 46px/1 Georgia,
+    serif;
+}
+.product-app .event-card-body {
+  padding: 24px;
+}
+.product-app .event-card-body h2 {
+  font:
+    400 29px/1.15 Georgia,
+    serif;
+}
+.product-app .create-event-sheet {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 48px);
+}
+.create-event-intro {
+  position: relative;
+  overflow: hidden;
+  min-height: 330px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #e8d5bb;
+  color: #30352c;
+}
+.create-event-intro > span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.create-event-intro strong {
+  position: relative;
+  z-index: 1;
+  max-width: 300px;
+  font:
+    400 36px/1.05 Georgia,
+    serif;
+}
+.product-app .create-event-intro p {
+  position: relative;
+  z-index: 1;
+  color: #474c40;
+}
+.product-app .event-form input,
+.product-app .event-form textarea {
+  background: var(--ground);
+}
+.product-app .package-import {
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.setup-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.product-app .package-import h2 {
+  font:
+    400 32px/1.1 Georgia,
+    serif;
+}
+.product-app .package-import .file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  margin: 22px 0;
+  border: 1px dashed var(--control);
+  background: var(--ground);
+  border-radius: 8px;
+}
+.file-symbol {
+  font-size: 28px;
+  line-height: 1;
+}
+.product-app .setup-next {
+  font-size: 14px;
+}
+.product-app .digital-ticket {
+  overflow: hidden;
+  background: #faf3e3;
+  color: #24372d;
+  border: 1px solid #d5cbb8;
+  border-radius: 5px;
+}
+.product-app .digital-ticket h3,
+.product-app .digital-ticket p,
+.product-app .digital-ticket strong,
+.product-app .digital-ticket span,
+.product-app .digital-ticket code {
+  color: #24372d;
+}
+.product-app .ticket-event h3 {
+  font:
+    400 36px/1.05 Georgia,
+    serif;
+}
+.product-app .ticket-top {
+  background: #c9d8bd;
+}
+.product-app .ticket-optical {
+  background: #fff;
+}
+.product-app .gate {
+  border: 1px solid var(--line);
+}
+.product-app .gate-heading h2 {
+  font:
+    400 clamp(32px, 4vw, 44px)/1.05 Georgia,
+    serif;
+}
+.product-app .gate .camera button {
+  min-height: 64px;
+}
+@media (max-width: 700px) {
+  .product-app .empty-state:not(.compact),
+  .product-app .create-event-sheet {
+    grid-template-columns: 1fr;
+  }
+  .product-app .empty-ticket {
+    min-height: 220px;
+  }
+  .create-event-intro {
+    min-height: 230px;
+  }
+  .product-app .workspace-heading h1 {
+    font-size: 40px;
+  }
+  .product-app .gate {
+    padding: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .product-app[data-experience='staff'] .workspace-heading h1 {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .product-app[data-experience='staff'] .workspace-heading {
+    margin-bottom: 16px;
+  }
+}
+.product-app .next-action {
+  padding: clamp(24px, 3vw, 40px);
+  background: #e5e9dc;
+  border: 0;
+  border-radius: 8px;
+}
+.product-app[data-theme='dark'] .next-action {
+  background: #333833;
+}
+.product-app .next-action h2 {
+  font:
+    400 clamp(28px, 3vw, 38px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.8px;
+}
+.product-app .event-metrics {
+  border-block: 1px solid var(--line);
+}
+.product-app .event-metrics strong {
+  font:
+    400 32px/1 Georgia,
+    serif;
+}
+.product-app .overview-columns {
+  gap: 28px;
+}
+.product-app .event-brief {
+  background: var(--raised);
+  border: 0;
+}
+.product-app .view-tabs {
+  border-bottom: 1px solid var(--line);
+}
+.product-app .ticket-bottom {
+  border-top: 1px dashed #b7a890;
+}
