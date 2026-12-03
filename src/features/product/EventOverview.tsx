@@ -71,7 +71,7 @@ export function EventOverview({
       </div>
       <div className="overview-columns">
         <section>
-          <h2>Before the doors open</h2>
+          <h2>Event checklist</h2>
           <div className="issuance-progress">
             <div>
               <span>Ticket issuance</span>
@@ -145,33 +145,19 @@ export function EventOverview({
                   Prepare and approve phones
                 </button>
                 <p>
-                  {active.length} authorized identities known here. Approval
-                  does not prove a phone is cached or ready offline.
+                  {active.length} approved identities known here. Rehearse
+                  offline before opening.
                 </p>
               </div>
             </li>
           </ol>
         </section>
         <aside className="event-brief">
-          <h2>At a glance</h2>
-          <p>{event.description || 'No description added.'}</p>
-          <dl>
-            <div>
-              <dt>Authorized identities known here</dt>
-              <dd>{active.length}</dd>
-            </div>
-            <div>
-              <dt>Revoked identities known here</dt>
-              <dd>{credentials.length - active.length}</dd>
-            </div>
-            <div>
-              <dt>Policy revision installed here</dt>
-              <dd>{policy?.epoch ?? 'Not installed'}</dd>
-            </div>
-          </dl>
+          <h2>Your event</h2>
+          {event.description && <p>{event.description}</p>}
           <p>
-            Attendance is local to each device until records are exchanged.
-            Offline entrances can admit the same ticket independently.
+            Attendance shows the records received on this device. Exchange
+            check-ins with each entrance to bring them together.
           </p>
           <button
             className="text-action"
@@ -179,9 +165,31 @@ export function EventOverview({
           >
             Edit event details
           </button>
+          <details className="overview-device-details">
+            <summary>Approval & device details</summary>
+            <dl>
+              <div>
+                <dt>Authorized identities known here</dt>
+                <dd>{active.length}</dd>
+              </div>
+              <div>
+                <dt>Revoked identities known here</dt>
+                <dd>{credentials.length - active.length}</dd>
+              </div>
+              <div>
+                <dt>Policy revision installed here</dt>
+                <dd>{policy?.epoch ?? 'Not installed'}</dd>
+              </div>
+            </dl>
+            <p>
+              Attendance is local to each device until records are exchanged.
+              Offline entrances can admit the same ticket independently.
+            </p>
+          </details>
         </aside>
       </div>
-      <section className="overview-received">
+      <details className="overview-received">
+        <summary>Records received on this device · {operations.length}</summary>
         <div className="section-heading">
           <div>
             <h2>Records received on this device</h2>
@@ -218,7 +226,7 @@ export function EventOverview({
             </p>
           </div>
         )}
-      </section>
+      </details>
     </section>
   );
 }

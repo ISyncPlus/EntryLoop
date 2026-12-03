@@ -297,7 +297,7 @@ test('fresh browser leads with organizer or entrance choice without silently cre
           exact: true,
         }),
       ).toBeVisible();
-      const action = page.getByRole('link', {
+      const action = page.getByRole('main').getByRole('link', {
         name:
           mode === 'organizer'
             ? 'Organize an event'

@@ -97,3 +97,7 @@ November 9, 2026. Keep React/Vite/Tailwind, local IBM Plex fonts and the existin
 - Use existing Tailwind v4/strict TS, aliases and components.json rather than replacing project config with a shadcn CLI scaffold. Minimal Slot/cva Button and cn support the supplied component structure. No extra icon package or remote asset is needed.
 - Unknown authorization/session storage is a loading/error state, not missing permission or an available exchange. Clear stale outgoing enrollment QR before any replacement action. Pass the actual outgoing message kind into EnrollmentGuide so a request is never described as a signed approval.
 - Freeze an allowlisted local staging snapshot before asking for any account/project/deployment action. Retain separate stable HTTPS origin, source revision/dirty flag and output hashes. No deployment permission is inferred. Original unexplained persistence gate stays FAILED.
+
+## December 3, 2026 — supplied design components
+
+Reuse GSAP and native conic gradients under Tailwind v4; retain the existing footer API and explicit profile/theme action URLs. Use lighting only in marketing; flat footer actions replace demo glass. Pause/reduced-motion changes clean up transforms and listeners. Full-product art direction remains pending beyond this component batch. See [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md).

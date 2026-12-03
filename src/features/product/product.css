@@ -1748,3 +1748,379 @@
   color: var(--negative);
   font-size: 14px;
 }
+
+/* Editorial workspace: 1100px = 12 × 77px + 11 × 16px.
+   Two primary destinations use a horizontal shell; task details share one plane. */
+.product-app {
+  --ground: #f6f7f3;
+  --raised: #f0f2ed;
+}
+.product-app[data-theme='dark'] {
+  --ground: #101713;
+  --raised: #212a24;
+}
+.product-app .app-topbar {
+  max-width: 1164px;
+  min-height: 72px;
+  padding: 0 32px;
+  margin: auto;
+}
+.product-app .app-frame {
+  display: block;
+  min-height: calc(100dvh - 150px);
+}
+.product-app .app-nav {
+  position: static;
+  height: auto;
+  max-width: 1164px;
+  margin: auto;
+  padding: 0 32px 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+.product-app .app-nav > div:first-child {
+  display: flex;
+  gap: 8px;
+}
+.product-app .app-nav a {
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.product-app .app-nav a[aria-current='page'] {
+  color: var(--ink);
+  background: var(--line);
+}
+.product-app .nav-bottom {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.product-app .cache-state {
+  padding: 0;
+}
+.product-app .cache-state p {
+  display: none;
+}
+.product-app .cache-state strong {
+  font-weight: 400;
+}
+.product-app .nav-bottom > a {
+  padding: 8px;
+}
+.product-app .product-main {
+  max-width: 1164px;
+  width: 100%;
+  margin: auto;
+  padding: 24px 32px 32px;
+  border-radius: 0;
+  background: transparent;
+}
+.product-app .workspace-context {
+  margin-bottom: 12px !important;
+}
+.product-app .workspace-heading {
+  margin-bottom: 24px;
+}
+.product-app .workspace-heading h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.product-app .back-link {
+  margin: 0 0 12px;
+}
+.product-app .view-tabs {
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.product-app .view-tabs button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.product-app .view-tabs button[aria-selected='true'] {
+  background: var(--surface);
+}
+.product-app .event-metrics {
+  gap: 16px;
+  padding: 16px 20px;
+  margin: 0 0 24px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.product-app .event-metrics > div {
+  gap: 4px;
+}
+.product-app .event-metrics strong {
+  font-size: 26px;
+}
+.product-app .event-tab-panel {
+  padding-top: 0;
+}
+.product-app .next-action {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border-left: 3px solid var(--accent);
+}
+.product-app .next-action h2 {
+  font-size: 22px;
+}
+.product-app .next-action p {
+  color: var(--muted);
+}
+.product-app .overview-columns {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 16px;
+  align-items: start;
+}
+.product-app .overview-columns > section,
+.product-app .event-brief {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 12px;
+}
+.product-app .overview-columns h2 {
+  font-size: 18px;
+}
+.product-app .issuance-progress {
+  margin-top: 16px;
+}
+.product-app .setup-list {
+  margin-top: 8px;
+}
+.product-app .setup-list li {
+  padding: 8px 0;
+}
+.product-app .setup-list .step-status {
+  min-width: 64px;
+}
+.product-app .overview-received {
+  border: 0;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.product-app .overview-received > summary {
+  font-weight: 400;
+}
+.product-app .overview-received .section-heading {
+  margin-top: 16px;
+}
+.product-app .event-grid {
+  gap: 16px;
+}
+.product-app .event-card {
+  background: var(--surface);
+  border-radius: 12px;
+}
+.product-app .event-card-body {
+  padding: 20px 24px;
+}
+.product-app .event-card h2 {
+  margin-top: 8px;
+}
+.product-app .event-date-stub {
+  background: var(--raised);
+  width: 88px;
+}
+.product-app .event-card-counts {
+  padding-top: 12px;
+}
+.product-app .event-card-action {
+  margin-top: 12px;
+}
+.product-app .local-note {
+  display: block;
+  background: transparent;
+  max-width: 720px;
+  padding-top: 0;
+  margin-top: 32px;
+}
+.product-app .local-note h2 {
+  font-size: 16px;
+}
+.product-app .local-note p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.product-app .local-note a {
+  display: inline-flex;
+}
+.product-app .create-event-sheet,
+.product-app .import-tools > details,
+.product-app .package-review {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 24px;
+}
+.product-app .product-footer {
+  max-width: 1164px;
+  margin: auto;
+  padding: 24px 32px;
+}
+.product-app .workspace-storage {
+  margin-top: 28px;
+}
+.product-app[data-experience='staff'] .gate-layout {
+  max-width: 700px;
+  margin: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding-top: 0;
+}
+.product-app .gate {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 28px;
+}
+.product-app .scan-count-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.product-app .scan-count-line strong {
+  font-weight: 400;
+  font-size: 30px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.product-app .gate-heading {
+  margin-bottom: 24px;
+}
+.product-app .gate-heading h2 {
+  font-size: 28px;
+  letter-spacing: -0.8px;
+}
+.product-app .gate-summary {
+  background: transparent;
+  padding: 4px 0;
+}
+.product-app .gate-summary > summary {
+  font-weight: 400;
+}
+.product-app .scanner-approval {
+  margin: 0 0 16px;
+}
+.product-app .scanner-approval > summary {
+  color: var(--muted);
+  font-weight: 400;
+}
+.product-app .admission-success > span {
+  font-size: 30px;
+}
+.product-app .scan-input > p {
+  margin-bottom: 8px;
+}
+@media (max-width: 800px) {
+  .product-app .nav-bottom {
+    display: none;
+  }
+  .product-app .overview-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-app .overview-columns > section {
+    padding: 20px;
+  }
+  .product-app .event-brief {
+    padding: 16px 20px;
+  }
+  .product-app .event-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .product-app .app-topbar {
+    min-height: 64px;
+    padding: 0 16px;
+  }
+  .product-app .app-nav {
+    padding: 0 16px 12px;
+  }
+  .product-app .app-nav a {
+    font-size: 13px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .product-app .app-nav > div:first-child {
+    gap: 4px;
+  }
+  .product-app .product-main {
+    padding: 16px;
+  }
+  .product-app .workspace-heading h1 {
+    font-size: 26px;
+  }
+  .product-app .workspace-heading {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .product-app .workspace-heading p {
+    font-size: 14px;
+  }
+  .product-app .event-metrics {
+    padding: 16px;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .product-app .event-metrics strong {
+    font-size: 24px;
+  }
+  .product-app .view-tabs {
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .product-app .view-tabs button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .product-app .next-action {
+    padding: 20px;
+    gap: 16px;
+  }
+  .product-app .next-action h2 {
+    font-size: 20px;
+  }
+  .product-app .overview-received {
+    padding: 8px 16px;
+  }
+  .product-app .gate {
+    padding: 20px;
+  }
+  .product-app .gate-heading h2 {
+    font-size: 26px;
+  }
+  .product-app .gate-summary {
+    padding: 4px 0;
+  }
+  .product-app .event-date-stub {
+    width: 64px;
+  }
+  .product-app .event-card-body {
+    padding: 16px;
+  }
+  .product-app .event-card h2 {
+    font-size: 20px;
+  }
+  .product-app .product-footer {
+    padding: 20px 16px;
+  }
+}

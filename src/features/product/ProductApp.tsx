@@ -146,7 +146,6 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
       <div className="app-frame">
         <nav className="app-nav" aria-label="Main navigation">
           <div>
-            <span className="workspace-label">Event operations</span>
             <a href={href('/')} aria-current={!scan ? 'page' : undefined}>
               <Icon name="events" /> Organizer workspace
             </a>
@@ -177,10 +176,6 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
             >
               <Icon name="help" /> Device & recovery help
             </a>
-            <details className="advanced-nav">
-              <summary>Advanced tools</summary>
-              <a href={href('/dev/workbench')}>Development workbench</a>
-            </details>
           </div>
         </nav>
         <main id="main-content" className="product-main">

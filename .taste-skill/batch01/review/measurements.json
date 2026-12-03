@@ -1,0 +1,30 @@
+[
+  {
+    "width": 320,
+    "overflow": false,
+    "running": 0,
+    "footerPosition": "relative"
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "running": 0,
+    "footerPosition": "relative"
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "running": 0,
+    "footerPosition": "relative"
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "running": 0,
+    "footerPosition": "relative"
+  },
+  {
+    "deployedTitle": "EntryLoop · Events, without the wait",
+    "deployedURL": "https://entry-loop.vercel.app/"
+  }
+]

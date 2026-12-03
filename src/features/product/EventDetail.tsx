@@ -89,11 +89,11 @@ export function EventDetail({ db, id }: { db: EntryLoopDB; id: string }) {
         <strong data-testid="issued-count">{tickets.length}</strong>
       </div>
       <div>
-        <span>Trusted check-ins locally</span>
+        <span>Checked in here</span>
         <strong>{attendance.attendance}</strong>
       </div>
       <div>
-        <span>Admission conflicts</span>
+        <span>Conflicts</span>
         <strong className={attendance.conflicts.length ? 'danger-text' : ''}>
           {attendance.conflicts.length}
         </strong>
@@ -116,6 +116,13 @@ export function EventDetail({ db, id }: { db: EntryLoopDB; id: string }) {
           Open check-in
         </a>
       </div>
+      <ViewTabs
+        label="Event workspace"
+        items={tabs}
+        value={view}
+        onChange={setView}
+        prefix="event-tab"
+      />
       {view === 'Overview' ? (
         eventMetrics
       ) : (
@@ -127,13 +134,6 @@ export function EventDetail({ db, id }: { db: EntryLoopDB; id: string }) {
           {eventMetrics}
         </details>
       )}
-      <ViewTabs
-        label="Event workspace"
-        items={tabs}
-        value={view}
-        onChange={setView}
-        prefix="event-tab"
-      />
       <div
         id="event-tab-panel"
         role="tabpanel"

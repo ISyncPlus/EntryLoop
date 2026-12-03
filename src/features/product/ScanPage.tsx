@@ -84,16 +84,22 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
           {authorized ? 'Authorized scanner' : 'Authorization required'}
         </span>
       </div>
-      <details>
-        <summary>Scanner authorization and policy</summary>
-        <ScannerAuthority db={db} event={event} />
-      </details>
       {(snapshot.legacy > 0 || snapshot.excluded > 0) && (
         <p className="notice-strip">
           {snapshot.legacy} historical unsigned operations and{' '}
           {snapshot.excluded} revoked operations are preserved locally, excluded
           from trusted totals and secure exchange. Do not re-admit legacy
           tickets without investigation.
+        </p>
+      )}
+      <details className="scanner-approval">
+        <summary>Scanner authorization and policy</summary>
+        <ScannerAuthority db={db} event={event} />
+      </details>
+      {state.conflicts.length > 0 && (
+        <p className="notice-strip" role="status">
+          {state.conflicts.length} tickets have conflicting admissions. Open
+          Sync &amp; conflicts to review them.
         </p>
       )}
       <ViewTabs
@@ -111,21 +117,21 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
           aria-labelledby="scanner-tab-0"
         >
           <section className="gate" aria-labelledby="gate-title">
+            <div className="scan-count-line">
+              <span>Checked in · received here</span>
+              <strong data-testid="real-attendance">{state.attendance}</strong>
+            </div>
             <div className="gate-heading">
               <div>
                 <h2 id="gate-title">Welcome them in.</h2>
-                <p>Scan a guest’s ticket to verify and save their admission.</p>
+                <p>Scan a ticket. Check the result. Welcome the next guest.</p>
               </div>
             </div>
             <ScanInput onPayload={admit} busy={busy} />
             <AdmissionFeedback busy={busy} last={last} error={error} />
           </section>
-          <aside className="gate-summary">
-            <h2>This entrance</h2>
-            <div className="gate-total">
-              <span>Guests checked in · received here</span>
-              <strong data-testid="real-attendance">{state.attendance}</strong>
-            </div>
+          <details className="gate-summary">
+            <summary>Entrance totals & device details</summary>
             <dl>
               <div>
                 <dt>Stored operations</dt>
@@ -161,7 +167,7 @@ export function ScanPage({ db, id }: { db: EntryLoopDB; id: string }) {
               Copies of a valid ticket can be admitted on disconnected scanners.
               Reconciliation preserves those admissions as a conflict.
             </p>
-          </aside>
+          </details>
         </div>
       ) : (
         <div

@@ -78,6 +78,7 @@ test('website links preserve the original event, keys and profile, and do not ch
   await page.goto('/welcome');
   await page
     .getByRole('link', { name: 'Prepare an entrance phone', exact: false })
+    .first()
     .click();
   await expect(page).toHaveURL(new RegExp('/scan\\?.*scanner=' + profile));
   await page.goto(`/events/${id}?scanner=${profile}`);
@@ -123,6 +124,7 @@ test('public website remains readable on a storage error, but its start action n
   ).toBeVisible();
   await page
     .getByRole('link', { name: 'Organize an event', exact: false })
+    .first()
     .click();
   await expect(page.getByRole('alert')).toContainText(
     'Injected storage enumeration failure',
@@ -181,4 +183,58 @@ test('website keeps readable controls, visible content and no overflow at phone,
       page.getByRole('heading', { name: 'Clear about the limits.' }),
     ).toBeInViewport();
   }
+});
+
+test('marketing light and footer honor motion pause and preserve explicit action context', async ({
+  page,
+}) => {
+  await page.goto('/welcome?scanner=batch-review&theme=dark');
+  const lamp = page.locator('.entryloop-lamp');
+  await lamp.scrollIntoViewIfNeeded();
+  await expect(lamp).toHaveCount(1);
+  expect(
+    await page
+      .locator('.lamp-beam-left')
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+  ).toContain('conic-gradient');
+  const footer = page.getByRole('contentinfo');
+  await footer.scrollIntoViewIfNeeded();
+  for (const [label, mode] of [
+    ['Organize an event', 'organizer'],
+    ['Prepare an entrance phone', 'staff'],
+  ] as const) {
+    const href = await footer
+      .getByRole('link', { name: label, exact: false })
+      .getAttribute('href');
+    const url = new URL(href!, 'http://localhost');
+    expect(url.pathname).toBe('/start');
+    expect(url.searchParams.get('scanner')).toBe('batch-review');
+    expect(url.searchParams.get('theme')).toBe('dark');
+    expect(url.searchParams.get('mode')).toBe(mode);
+  }
+  const action = footer.getByRole('link', {
+    name: 'Organize an event',
+    exact: false,
+  });
+  await action.hover({ position: { x: 12, y: 12 } });
+  await page.getByRole('button', { name: 'Pause motion', exact: true }).click();
+  expect(await action.evaluate((el) => getComputedStyle(el).transform)).toBe(
+    'none',
+  );
+  expect(
+    await page.evaluate(
+      () =>
+        document.getAnimations().filter((a) => a.playState === 'running')
+          .length,
+    ),
+  ).toBe(0);
+  expect(await page.evaluate(() => indexedDB.databases())).toEqual([]);
+  expect(
+    await page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .map((r) => new URL(r.name).origin)
+        .filter((o) => o !== location.origin),
+    ),
+  ).toEqual([]);
 });

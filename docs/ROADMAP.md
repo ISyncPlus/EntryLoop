@@ -43,3 +43,7 @@ Stop after Stage 4. Cloud synchronization, payments, deployment, marketing and u
 ## November 9 · current authorization supersedes earlier stop gates
 
 The user authorized the explanatory website/GSAP footer revision, followed by Stage 5A release-candidate and separate staging preparation. These local tasks are recorded in STAGE_5A_REPORT.md. Stop after Stage 5A; do not deploy, push, submit to Devpost or add unrelated features. Physical acceptance, resolution/accountable explanation of the original incident, independent security/novice usability review and separate staging authorization remain outstanding. No public-release readiness is inferred from local automated passes.
+
+## Component integration batch 01 — December 3, 2026
+
+Lamp/storytelling and footer implemented locally. Full master-brief rendered concept comparison, hero and operational/attendee surface redesigns remain pending additional batches; no engine/protocol expansion or deployment. Evidence: [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md). Reliability gate remains FAILED.

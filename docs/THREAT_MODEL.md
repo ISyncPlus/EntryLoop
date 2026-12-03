@@ -67,3 +67,7 @@ Organizer receipt currently requires an explicitly authorized local scanner iden
 ## Stage 5A release boundary · November 9
 
 The public website has no application IndexedDB access; explicit start actions preserve the resolver’s error/no-fallback behavior. GSAP and its UI helpers add runtime dependency surface only on the lazy website; no remote assets, analytics or backend were introduced. All same-origin executable code remains inside the threat boundary despite private-key non-exportability. Correct storage/error/message-kind guidance prevents misleading operators but is not a new cryptographic guarantee. Device optics, independent review, lost authority, stale revocation and the FAILED original persistence incident remain unresolved. Dependency audit findings and safe staging provenance are recorded in STAGE_5A_REPORT.md; no deployment security is claimed from local preview.
+
+## Design component batch 01 — December 3, 2026
+
+Marketing lamp/footer presentation does not change signing, authorization, transport or storage. Public-page no-database and explicit context tests are retained. No new trust or persistence claim; original incident reliability gate remains FAILED. See [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md).

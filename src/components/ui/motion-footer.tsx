@@ -4,9 +4,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/lib/utils';
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
-type MagneticButtonProps =
+type MagneticButtonProps = { paused: boolean } & (
   | ({ as: 'a' } & AnchorHTMLAttributes<HTMLAnchorElement>)
-  | ({ as?: 'button' } & ButtonHTMLAttributes<HTMLButtonElement>);
+  | ({ as?: 'button' } & ButtonHTMLAttributes<HTMLButtonElement>)
+);
 export const MagneticButton = forwardRef<
   HTMLAnchorElement | HTMLButtonElement,
   MagneticButtonProps
@@ -14,7 +15,7 @@ export const MagneticButton = forwardRef<
   const local = useRef<HTMLAnchorElement | HTMLButtonElement>(null);
   useEffect(() => {
     const element = local.current;
-    if (!element) return;
+    if (!element || props.paused) return;
     const media = gsap.matchMedia();
     media.add(
       '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
@@ -55,34 +56,31 @@ export const MagneticButton = forwardRef<
       },
     );
     return () => media.revert();
-  }, []);
+  }, [props.paused]);
   const ref = (node: HTMLAnchorElement | HTMLButtonElement | null) => {
     local.current = node;
     if (typeof forwardedRef === 'function') forwardedRef(node);
     else if (forwardedRef) forwardedRef.current = node;
   };
   if (props.as === 'a') {
-    const { as: _as, className, ...rest } = props;
+    const { as: _as, paused: _paused, className, ...rest } = props;
     void _as;
-    return (
-      <a ref={ref} className={cn('footer-glass-pill', className)} {...rest} />
-    );
+    void _paused;
+    return <a ref={ref} className={cn('footer-action', className)} {...rest} />;
   }
-  const { as: _as, className, ...rest } = props;
+  const { as: _as, paused: _paused, className, ...rest } = props;
   void _as;
+  void _paused;
   return (
-    <button
-      ref={ref}
-      className={cn('footer-glass-pill', className)}
-      {...rest}
-    />
+    <button ref={ref} className={cn('footer-action', className)} {...rest} />
   );
 });
 function MarqueeItem() {
   return (
     <span>
-      Signed tickets <span>↗</span> Open doors <span>↗</span> Offline by design{' '}
-      <span>↗</span> Records through light <span>↗</span>{' '}
+      Made for gatherings <span>↗</span> Keep the doors open <span>↗</span>{' '}
+      Offline by design <span>↗</span> One event, many entrances{' '}
+      <span>↗</span>{' '}
     </span>
   );
 }
@@ -138,7 +136,6 @@ export function CinematicFooter({
       aria-labelledby="footer-title"
     >
       <div className="footer-aurora" aria-hidden="true" />
-      <div className="footer-bg-grid" aria-hidden="true" />
       <div className="footer-marquee" aria-hidden="true">
         <div className="footer-marquee-track">
           <MarqueeItem />
@@ -153,14 +150,15 @@ export function CinematicFooter({
           Your event. Your entrances. A welcome that keeps moving.
         </p>
         <div className="footer-actions footer-reveal">
-          <MagneticButton as="a" href={organizerHref}>
-            Open organizer <span aria-hidden="true">↗</span>
+          <MagneticButton paused={paused} as="a" href={organizerHref}>
+            Organize an event <span aria-hidden="true">↗</span>
           </MagneticButton>
-          <MagneticButton as="a" href={staffHref}>
-            Prepare a phone <span aria-hidden="true">↗</span>
+          <MagneticButton paused={paused} as="a" href={staffHref}>
+            Prepare an entrance phone <span aria-hidden="true">↗</span>
           </MagneticButton>
         </div>
         <nav className="footer-links footer-reveal" aria-label="Footer">
+          <a href="#how-it-works">How EntryLoop works</a>
           <a href="#offline">Installation & offline use</a>
           <a href="#trust">Data & recovery</a>
           <a href="#questions">Questions & help</a>
@@ -173,6 +171,7 @@ export function CinematicFooter({
         <span>EntryLoop · 2026</span>
         <span>Built for the moment the network isn’t.</span>
         <MagneticButton
+          paused={paused}
           as="button"
           aria-label="Back to top"
           onClick={() =>

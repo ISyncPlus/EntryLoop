@@ -82,3 +82,7 @@ New direct runtime dependencies: GSAP 3.15.1 (declared Standard “no charge” 
 public/website/ PNG assets show actual EntryLoop UI/ticket export from a disposable fictional Harbor Makers rehearsal, captured during this task with native browser storage/crypto. They are project demonstration material, not customer proof or stock photography. No real attendee data, private signing material, remote font import, video or Unsplash asset was added. Existing IBM Plex Sans OFL notices remain. The full updated lockfile-derived package inventory is docs/THIRD_PARTY_PACKAGES.json.
 
 Technical motion reference: [GSAP matchMedia](<https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/>) for media-scoped cleanup and reduced motion; [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) for local animation. Package integrity does not establish vulnerability absence; the recorded dependency audit is in STAGE_5A_REPORT.md.
+
+## Design component batch 01 — December 3, 2026
+
+The user supplied the overhead lamp and cinematic footer component references. Codex adapted the lamp's lighting idea into a marketing-only native CSS/GSAP component and refined EntryLoop's prior footer adaptation using the installed design-taste-frontend and Ponytail skills. No Framer Motion or other package was added. Existing GSAP terms and local IBM Plex Sans attribution remain applicable. The supplied references are not evidence of hackathon or third-party licensing approval; no such approval is claimed.

@@ -581,7 +581,7 @@
   --primary: #c7eca8;
   --secondary: #ffad82;
   position: relative;
-  min-height: 100svh;
+  min-height: min(850px, 100svh);
   max-width: none;
   margin: 0;
   padding: 0 32px 24px;
@@ -605,17 +605,6 @@
   /* prettier-ignore */
   background: radial-gradient(ellipse at 50% 60%, color-mix(in oklch, var(--primary) 14%, transparent), color-mix(in oklch, var(--secondary) 5%, transparent) 45%, transparent 72%); /* taste-skill-ignore: user-required footer aurora. */
   animation: footer-breathe 8s ease-in-out infinite alternate;
-}
-.footer-bg-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-size: 64px 64px;
-  /* prettier-ignore */
-  background-image: linear-gradient(to right, #ffffff06 1px, transparent 1px), linear-gradient(to bottom, #ffffff06 1px, transparent 1px); /* taste-skill-ignore: user-required footer grid. */
-  /* prettier-ignore */
-  mask-image: linear-gradient(transparent, black 40%, transparent); /* taste-skill-ignore: user-required footer grid mask. */
 }
 .footer-marquee {
   margin: 32px -64px 0;
@@ -664,7 +653,7 @@
   justify-content: center;
   gap: 16px;
 }
-.entryloop-site .footer-glass-pill {
+.entryloop-site .footer-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -673,20 +662,20 @@
   min-height: 52px;
   border-radius: 999px;
   color: var(--foreground);
+  background: #21473a;
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid #c7eca840;
-  /* prettier-ignore */
-  background: linear-gradient(145deg, #ffffff0d, #ffffff03); /* taste-skill-ignore: user-required footer glass. */
-  /* prettier-ignore */
-  box-shadow: inset 0 1px 0 #ffffff14; /* taste-skill-ignore: user-required footer glass. */
-  /* prettier-ignore */
-  backdrop-filter: blur(12px); /* taste-skill-ignore: user-required footer glass. */
+  border: 0;
+  cursor: pointer;
   transition: background-color 180ms;
 }
-.entryloop-site .footer-glass-pill:hover {
-  background-color: #ffffff12;
+.entryloop-site .footer-actions .footer-action:first-child {
+  background: var(--primary);
+  color: var(--background);
+}
+.entryloop-site .footer-action:hover {
+  background-color: #365e4b;
 }
 .footer-links {
   margin-top: 36px;
@@ -1017,9 +1006,91 @@
     scroll-behavior: auto !important;
   }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .entryloop-site .footer-glass-pill {
-    backdrop-filter: none;
-    background: #173329;
+
+/* Explicit native CSS gradients avoid obsolete Tailwind v3 gradient variables.
+   The supplied overhead lamp and footer atmosphere are intentional brief exceptions. */
+.entryloop-site .optical-story {
+  --lamp-ground: #081e18;
+  --lamp-mint: #c7eca8;
+  background: var(--lamp-ground);
+  color: #f2f6ed;
+  padding-top: 0;
+}
+.entryloop-site .entryloop-lamp {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(100px, 13vw, 180px);
+}
+.entryloop-site .lamp-light {
+  position: absolute;
+  inset: 38px 0 auto;
+  height: clamp(180px, 24vw, 340px);
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.entryloop-site .lamp-beam {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  opacity: 0.45;
+  mask-image: linear-gradient(black, transparent 90%);
+}
+.entryloop-site .lamp-beam-left {
+  right: 50%;
+  background: conic-gradient(
+    from 180deg at 100% 0%,
+    var(--lamp-mint),
+    transparent 70deg
+  );
+}
+.entryloop-site .lamp-beam-right {
+  left: 50%;
+  background: conic-gradient(
+    from 110deg at 0% 0%,
+    transparent,
+    var(--lamp-mint) 70deg,
+    transparent 71deg
+  );
+}
+.entryloop-site .lamp-source {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  border-radius: 100%;
+  background: var(--lamp-mint);
+  box-shadow: 0 0 28px 6px #c7eca866;
+}
+.entryloop-site .lamp-content {
+  position: relative;
+}
+.entryloop-site .optical-story .section-intro {
+  align-items: end;
+}
+.entryloop-site .optical-story .section-intro h2 {
+  max-width: 680px;
+}
+.entryloop-site .optical-story .entrance-slab {
+  background: #21473a;
+}
+.entryloop-site .optical-story .entrance-receiver {
+  background: var(--lamp-mint);
+  color: var(--lamp-ground);
+}
+.entryloop-site .optical-story .handoff-line {
+  color: #f2f6ed;
+}
+.entryloop-site .optical-story .story-footnote {
+  color: #c6d5c7;
+}
+@media (max-width: 600px) {
+  .entryloop-site .optical-story .section-intro h2 {
+    font-size: 36px;
+  }
+  .entryloop-site .cinematic-footer-wrapper {
+    min-height: auto;
   }
 }

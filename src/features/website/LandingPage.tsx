@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
+import { LampContainer } from '@/components/ui/lamp';
 import { CinematicFooter } from '@/components/ui/motion-footer';
 import { JourneyExplorer } from './JourneyExplorer';
 import './website.css';
@@ -199,44 +200,48 @@ export default function LandingPage() {
           className="optical-story site-section"
           aria-labelledby="optical-title"
         >
-          <div className="section-intro" data-reveal>
-            <h2 id="optical-title">The connection is light.</h2>
-            <p>
-              Two entrances. No shared network. Hold up a QR, read it on the
-              other device, and bring the records together.
-            </p>
-          </div>
-          <div className="optical-stage" data-reveal>
-            <article className="entrance-slab">
-              <strong>North shows the code.</strong>
-              <p>The sender displays signed batches of its saved admissions.</p>
-              <div className="optical-mark" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-            </article>
-            <div className="handoff-line" aria-hidden="true">
-              <span>→</span>
-              <span>Light, not a network</span>
-            </div>
-            <article className="entrance-slab entrance-receiver">
-              <strong>South reads and saves.</strong>
+          <LampContainer paused={paused}>
+            <div className="section-intro" data-reveal>
+              <h2 id="optical-title">The connection is light.</h2>
               <p>
-                The receiver verifies the whole transfer and returns a signed
-                confirmation.
+                Two entrances. No shared network. Hold up a QR, read it on the
+                other device, and bring the records together.
               </p>
-              <span className="optical-check" aria-hidden="true">
-                ↙
-              </span>
-            </article>
-          </div>
-          <p className="story-footnote" data-reveal>
-            This diagram explains the handoff. Actual exchanges compare signed
-            record identities and content, preserve conflicts and can resume
-            missing batches.
-          </p>
+            </div>
+            <div className="optical-stage" data-reveal>
+              <article className="entrance-slab">
+                <strong>North shows the code.</strong>
+                <p>
+                  The sender displays signed batches of its saved admissions.
+                </p>
+                <div className="optical-mark" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </article>
+              <div className="handoff-line" aria-hidden="true">
+                <span>→</span>
+                <span>Light, not a network</span>
+              </div>
+              <article className="entrance-slab entrance-receiver">
+                <strong>South reads and saves.</strong>
+                <p>
+                  The receiver verifies the whole transfer and returns a signed
+                  confirmation.
+                </p>
+                <span className="optical-check" aria-hidden="true">
+                  ↙
+                </span>
+              </article>
+            </div>
+            <p className="story-footnote" data-reveal>
+              This diagram explains the handoff. Actual exchanges compare signed
+              record identities and content, preserve conflicts and can resume
+              missing batches.
+            </p>
+          </LampContainer>
         </section>
         <JourneyExplorer organizerHref={organizerHref} staffHref={staffHref} />
         <section
