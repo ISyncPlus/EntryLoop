@@ -71,3 +71,7 @@ The public website has no application IndexedDB access; explicit start actions p
 ## Design component batch 01 — December 3, 2026
 
 Marketing lamp/footer presentation does not change signing, authorization, transport or storage. Public-page no-database and explicit context tests are retained. No new trust or persistence claim; original incident reliability gate remains FAILED. See [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md).
+
+## Organizer UI refresh — December 3, 2026
+
+Technical information is progressively disclosed; cryptographic approval, independent fingerprints, signed admissions and all recovery blocks remain required. The UI does not confer authorization or prove offline readiness. Original persistence incident remains unexplained; reliability gate FAILED. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).

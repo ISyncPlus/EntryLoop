@@ -165,3 +165,7 @@ Stage 5A adds loading/storage-error gates to ScannerAuthority and SecureSyncPane
 ## Marketing component batch 01 — December 3, 2026
 
 `LampContainer` and `CinematicFooter` stay in the lazy website bundle. Native CSS conic lighting and existing GSAP handle presentation; no new animation dependency or operational service change. See [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md).
+
+## Organizer UI refresh — December 3, 2026
+
+Presentation now uses a centered horizontal shell and progressive technical disclosures. Scanner approval remains one stable mounted component across authorization changes. Storage, crypto and transport services are unchanged. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).

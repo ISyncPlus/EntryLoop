@@ -147,3 +147,7 @@ Release results/provenance: [STAGE_5A_REPORT.md](docs/STAGE_5A_REPORT.md). Safe 
 ## Design component batch 01
 
 The lamp storytelling section and cinematic footer are available locally; see [the implementation and validation report](docs/COMPONENT_BATCH_01.md). The full product transformation is not complete; the unexplained persistence reliability gate remains FAILED.
+
+## Simpler organizer and check-in
+
+The local operational UI now uses a compact event workspace and focused scan panel. See [design, screenshots and validation](docs/ORGANIZER_UI_REFRESH.md). The unexplained persistence reliability gate remains FAILED.

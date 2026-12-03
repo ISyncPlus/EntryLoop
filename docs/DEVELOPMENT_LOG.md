@@ -195,3 +195,7 @@ Then audited the release candidate and fixed confirmed pending/failed authorizat
 ## December 3, 2026 — design component batch 01
 
 AI-assisted integration of supplied lamp/footer references using design-taste-frontend and Ponytail. Preserved supplied files in an ignored local checkpoint and created `design/component-batch01`. Reused GSAP, local IBM Plex Sans and `cn`; removed demo branding, remote fonts and missing Framer Motion import. Fixed magnetic pause cleanup and duplicate-link test locators. No storage/security/QR engine changes. Report and final validation: [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md). Original persistence incident remains unexplained; reliability gate FAILED.
+
+## December 3, 2026 — organizer and check-in
+
+AI-assisted simplification using design-taste-frontend and Ponytail: horizontal shell, compact real metrics, visible wrapping tabs, clear next task and focused scan surface. Browser regression caught and led to fixing conditional approval-panel remounting; failure traces preserved. Existing signing, storage and optical code unchanged. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md) for final evidence. Reliability gate remains FAILED.

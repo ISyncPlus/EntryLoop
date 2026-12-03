@@ -47,3 +47,7 @@ The user authorized the explanatory website/GSAP footer revision, followed by St
 ## Component integration batch 01 — December 3, 2026
 
 Lamp/storytelling and footer implemented locally. Full master-brief rendered concept comparison, hero and operational/attendee surface redesigns remain pending additional batches; no engine/protocol expansion or deployment. Evidence: [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md). Reliability gate remains FAILED.
+
+## December 3, 2026 — operational UI simplification
+
+Organizer/check-in presentation simplified locally. Human novice and physical camera acceptance, full attendee-pass redesign and the unresolved persistence incident remain outstanding. No protocol change or deployment. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).

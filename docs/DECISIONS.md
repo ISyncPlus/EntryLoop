@@ -101,3 +101,7 @@ November 9, 2026. Keep React/Vite/Tailwind, local IBM Plex fonts and the existin
 ## December 3, 2026 — supplied design components
 
 Reuse GSAP and native conic gradients under Tailwind v4; retain the existing footer API and explicit profile/theme action URLs. Use lighting only in marketing; flat footer actions replace demo glass. Pause/reduced-motion changes clean up transforms and listeners. Full-product art direction remains pending beyond this component batch. See [COMPONENT_BATCH_01.md](COMPONENT_BATCH_01.md).
+
+## December 3, 2026 — simplify operational presentation
+
+Selected Editorial greeting (323926564) with the no-sidebar shell for two primary destinations. Keep one prominent next action and a focused scan panel; preserve actual counts, visible conflicts/errors and operable detail disclosures. Keep approval mounted at a stable position during enrollment. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).
