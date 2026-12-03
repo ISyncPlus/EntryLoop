@@ -109,3 +109,7 @@ Selected Editorial greeting (323926564) with the no-sidebar shell for two primar
 ## Final engineering audit · December 3, 2026
 
 Use plain task labels (Events, Check-in, Device help) and native disclosures for diagnostics. Keep missing-event warnings and records-backup limits readable. Apply compatible dependency patches; do not force a service-worker-toolchain downgrade to silence npm audit. Verify a frozen local artifact when concurrent edits/builds invalidate a run. See [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md).
+
+## Operational transformation · December 3, 2026
+
+See [operational transformation](OPERATIONAL_TRANSFORMATION.md) for design, local screenshot evidence and limits. Codex assisted. The unexplained persistence reliability gate remains FAILED.

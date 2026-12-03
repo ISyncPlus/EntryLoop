@@ -79,3 +79,7 @@ Technical information is progressively disclosed; cryptographic approval, indepe
 ## Final engineering audit · December 3, 2026
 
 The audit preserves all existing trust boundaries and original private identities. npm reports four remaining moderate development/build package findings; production-only npm audit reports zero known findings, which is not proof of security. An old exchange QR stays hidden after a failed replacement action. The original incident remains unexplained; physical camera/mobile and independent security acceptance remain outstanding. See [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md).
+
+## Operational transformation · December 3, 2026
+
+See [operational transformation](OPERATIONAL_TRANSFORMATION.md) for design, local screenshot evidence and limits. Codex assisted. The unexplained persistence reliability gate remains FAILED.

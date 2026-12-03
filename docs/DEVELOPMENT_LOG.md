@@ -203,3 +203,9 @@ AI-assisted simplification using design-taste-frontend and Ponytail: horizontal 
 ## Final engineering audit · December 3, 2026
 
 Executed the final engineering audit and simplified the organizer/check-in entry screen. Fixed baseline theme-demo compilation/lint issues and system-theme toggle, handled rejected camera callbacks, and hid stale exchange QR codes after failure. Added targeted regression coverage and compatible lockfile patches. Concurrent edits/builds invalidated the first browser run; preserved failure traces and verified an isolated source/build snapshot. Exact results, artifact identity, timings and limits are in [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md). Historical persistence gate remains FAILED. Codex assisted; no physical camera, production deployment, push or real-data repair was performed.
+
+## Operational transformation · December 3, 2026
+
+See [operational transformation](OPERATIONAL_TRANSFORMATION.md) for design, local screenshot evidence and limits. Codex assisted. The unexplained persistence reliability gate remains FAILED.
+
+Operational visual transformation validation: TypeScript, lint, formatting, 138 unit/integration tests, production build and 86 browser tests passed after fixing the initially reported mobile scan-button placement in both engines. Actual ticket-image decoding and disconnected exchange were exercised. No physical-camera test or deployment was performed. See OPERATIONAL_TRANSFORMATION.md.

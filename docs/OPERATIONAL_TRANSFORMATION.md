@@ -1,0 +1,9 @@
+# Operational visual transformation · December 3, 2026
+
+The organizer and check-in presentation uses an invitation motif, warm paper surfaces, local IBM Plex Sans and a system serif display face. Dark mode uses neutral charcoal surfaces. Event cards, the event creation form, event overview, entrance package setup, check-in and the on-screen and exported ticket received presentation changes. Event values and controls remain real; the illustration is decorative. No new dependency or remote asset was introduced. Full fingerprint comparison, authorization and recovery guidance remain required.
+
+Before and after screenshots are in `.taste-skill/operational-redesign/screenshots/`. The actual-browser taste inspector reported 0 failures and 4 warnings (display title size, small uppercase invitation label, cream tone and three font families including diagnostic monospace). The title and invitation label are intentional editorial treatments; the warm paper tone was requested. The original unexplained persistence incident remains a release blocker, and physical phone cameras and novice usability remain unverified. No deployment occurred.
+
+Validation results are recorded in the development log. This is a visual iteration for user review; the remaining detailed approval, sync and recovery interfaces retain existing functional layouts and have not been independently user-tested.
+
+The final checks passed: TypeScript, ESLint, formatting, 138 unit/integration tests, production build, and 86 Playwright tests (43 Chromium, 43 WebKit), including offline exchange and actual exported QR-image decoding. The initial browser run had two scan-button placement failures; the final layout corrected them and the complete suite passed. The Vite build retains its existing large-chunk warning. The browser checks do not prove physical camera performance.

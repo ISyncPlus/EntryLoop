@@ -157,3 +157,7 @@ The local operational UI now uses a compact event workspace and focused scan pan
 ## Final local release review · December 3, 2026
 
 [Release verification and remaining blockers](docs/FINAL_RELEASE_VERIFICATION.md) records the final audit, simple product wording, regression fixes, dependency findings and production-browser evidence. The original missing-event incident remains unexplained and the reliability gate remains **FAILED**. Local test success does not authorize deployment or establish physical-camera acceptance.
+
+## Operational transformation · December 3, 2026
+
+See [operational transformation](docs/OPERATIONAL_TRANSFORMATION.md) for design, local screenshot evidence and limits. Codex assisted. The unexplained persistence reliability gate remains FAILED.

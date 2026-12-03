@@ -173,3 +173,7 @@ Presentation now uses a centered horizontal shell and progressive technical disc
 ## Final engineering audit · December 3, 2026
 
 Device help separates plain storage/backup guidance from nested technical diagnostics; recovery-required states still gate writes and open their details. Camera callback failures are surfaced. Failed/pending exchange actions hide outgoing codes; saved exchanges remain resumable. No domain, schema, key, signature or optical-format change. See [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md).
+
+## Operational transformation · December 3, 2026
+
+See [operational transformation](OPERATIONAL_TRANSFORMATION.md) for design, local screenshot evidence and limits. Codex assisted. The unexplained persistence reliability gate remains FAILED.
