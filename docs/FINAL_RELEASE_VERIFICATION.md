@@ -1,6 +1,6 @@
 # Final release verification · December 3, 2026
 
-**Recommendation: HOLD public release.** The reported organizer-event disappearance remains unexplained. Its reliability gate is **FAILED**, independently of automated test results. Physical camera/mobile/PWA and first-time-user acceptance remain unverified. No deployment, push, production-data repair or private-key export was performed.
+**Recommendation: HOLD public release.** The reported organizer-event disappearance remains unexplained. Its reliability gate is **FAILED**, independently of automated test results. Physical camera/mobile/PWA and first-time-user acceptance remain unverified. This audit performed no deployment, push, production-data repair or private-key export.
 
 ## Findings and fixes
 
@@ -21,7 +21,19 @@ The later scrolling-edit run ended **85 passed, 1 failed** on an immediate image
 
 ## Executed verification
 
-FINAL_VALIDATION
+Final artifact **`5068c4c4357e`**, source revision `1eed2ef4fc2f`, modified-checkout flag `true`. All 104 application/build input files match the frozen snapshot; engine/storage/crypto/ELQ1 files listed in [the evidence JSON](FINAL_RELEASE_EVIDENCE.json) remain byte-for-byte unchanged from audit start.
+
+| Command / check                                                       | Final result                                      |
+| --------------------------------------------------------------------- | ------------------------------------------------- |
+| `npm run typecheck`                                                   | Passed, 0 errors                                  |
+| `npm run lint`                                                        | Passed, 0 errors/warnings                         |
+| `npm run format:check`                                                | Passed                                            |
+| `npm test`                                                            | 22 files, **138 passed / 0 failed**               |
+| `npm run build`                                                       | Passed; existing >500 kB chunk warning            |
+| `npm run test:e2e -- --config=audit.playwright.config.ts --workers=2` | **86 passed / 0 failed**: 43 Chromium + 43 WebKit |
+| Focused workspace-search regression                                   | **2 passed / 0 failed** after test cleanup        |
+
+The complete gate was executed in `.cache/final-audit/source/` with its ignored audit configuration pointing to localhost:4175. Test origin/build overrides preserve normal localhost:4173 defaults. Production code and signatures are unchanged by this test isolation. Root formatting and whitespace checks also pass. Disk was monitored; no final run encountered ENOSPC. No user browser data was cleared.
 
 The browser suite exercises organizer creation/edit conflicts, CSV preview/duplicates, signed issuance/download/print markup, package pinning with full fingerprints, enrollment, valid/invalid/unauthorized/tampered/duplicate admission, revocation, reload/process restart, interrupted signed exchange, missing batches, replay/idempotency, bidirectional content-root convergence and preserved duplicate conflicts. The seven-attendee scenario uses an organizer plus two isolated entrances, disconnects them after preparation and returns records to the organizer. Both engines decode actual generated/downloaded/screenshot QR pixels, including legacy JSON and compact ELQ1. Security checks are real application logic, not mocked successes.
 
@@ -46,7 +58,7 @@ First contentful paint: Chromium landing 144 ms / event list 96 ms; WebKit landi
 
 Actual Cache Storage held **2055363 bytes across 18 unique responses** in each engine (build manifest lists 21 entries including duplicate asset references). Local fonts loaded; both routes reloaded offline, with zero observed external asset requests or page errors in the measurement runs. Icons are actual 192×192 and 512×512 PNGs. Production build succeeds with the existing >500 kB entry-chunk warning.
 
-Deferred ZXing chunks total 480,775 raw bytes / 124,306 gzip bytes; they are absent before reader use and remain precached for first use offline. Final QR workflow timings are recorded below. Animation code stays in the lazy marketing route; pause and reduced motion are browser-tested, separate from operational QR surfaces.
+Deferred ZXing chunks total 480,775 raw bytes / 124,306 gzip bytes; they are absent before reader use and remain precached for first use offline. First-use-offline QR generation/decode workflow timings: chromium 53/54 ms; webkit 55/63 ms. These include UI automation and are not camera throughput. WebKit reports zero resource timing byte sizes for these cached decoder requests; bundle bytes above come from actual build files. Animation code stays in the lazy marketing route; pause and reduced motion are browser-tested, separate from operational QR surfaces.
 
 The landing page is lazy but still downloads the eager operational entry bundle; operational routes are not separately split. The supplied unreferenced demo retains framer-motion/lucide/next-themes install dependencies and placeholder/GIF source, outside the shipped import graph. Optional bundle/demo cleanup remains deferred; no new animation package was introduced by this audit.
 

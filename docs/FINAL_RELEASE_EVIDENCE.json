@@ -1,0 +1,1047 @@
+{
+  "date": "2026-12-03",
+  "baselineRevision": "8a7a3eb",
+  "build": {
+    "build": "5068c4c4357e",
+    "revision": "1eed2ef4fc2f36650a7c82275ba62185c0918a55",
+    "dirty": true
+  },
+  "currentRevision": "73e04050fdd539d1da2a8a0f8c9109c81ada125c",
+  "sourceMatchesSnapshot": true,
+  "validation": {
+    "typeScript": {
+      "exitCode": 0
+    },
+    "lint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "format": {
+      "exitCode": 0
+    },
+    "unit": {
+      "passed": 138,
+      "failed": 0,
+      "files": 22
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "warning": "entry chunk larger than 500 kB"
+    },
+    "playwright": {
+      "passed": 86,
+      "failed": 0,
+      "chromium": 43,
+      "webkit": 43,
+      "workers": 2
+    },
+    "targetedSearchRegression": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "previousRuns": [
+    {
+      "name": "baseline check",
+      "typeScriptErrors": 2,
+      "stoppedBeforeRemainingGates": true
+    },
+    {
+      "name": "shared-build browser run",
+      "passed": 83,
+      "failed": 3
+    },
+    {
+      "name": "first frozen browser run",
+      "passed": 86,
+      "failed": 0
+    },
+    {
+      "name": "scroll-edit browser run",
+      "passed": 85,
+      "failed": 1
+    },
+    {
+      "name": "intentional pre-fix workspace-search regression",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "name": "search harness cleanup error",
+      "passed": 84,
+      "failed": 2
+    }
+  ],
+  "npmAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  },
+  "npmAuditProduction": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "performance": {
+    "build": {
+      "build": "5068c4c4357e",
+      "revision": "1eed2ef4fc2f36650a7c82275ba62185c0918a55",
+      "dirty": true
+    },
+    "assets": [
+      {
+        "name": "LandingPage-CTLqQWJx.js",
+        "bytes": 167480,
+        "gzipBytes": 60379
+      },
+      {
+        "name": "LandingPage-DmLXoNwQ.css",
+        "bytes": 17174,
+        "gzipBytes": 4082
+      },
+      {
+        "name": "esm-6nV-LJEB.js",
+        "bytes": 26867,
+        "gzipBytes": 6991
+      },
+      {
+        "name": "esm-BYPFX0se.js",
+        "bytes": 453908,
+        "gzipBytes": 117315
+      },
+      {
+        "name": "index-DpKjbyA2.css",
+        "bytes": 52804,
+        "gzipBytes": 11356
+      },
+      {
+        "name": "index-Wqx_J_aZ.js",
+        "bytes": 602538,
+        "gzipBytes": 183330
+      }
+    ],
+    "browsers": [
+      {
+        "name": "chromium",
+        "route": "/welcome",
+        "timings": {
+          "navigation": [
+            {
+              "domContentLoaded": 105.70000000298023,
+              "load": 107.6000000089407
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 44
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 144
+            }
+          ],
+          "longTasksSupported": true,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "index-Wqx_J_aZ.js",
+              "bytes": 602538
+            },
+            {
+              "name": "index-DpKjbyA2.css",
+              "bytes": 52804
+            },
+            {
+              "name": "LandingPage-CTLqQWJx.js",
+              "bytes": 167480
+            },
+            {
+              "name": "LandingPage-DmLXoNwQ.css",
+              "bytes": 17174
+            }
+          ],
+          "fonts": "loaded"
+        },
+        "cache": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:4176/",
+            "entries": 18,
+            "bytes": 2055363
+          }
+        ],
+        "manifest": {
+          "name": "EntryLoop",
+          "short_name": "EntryLoop",
+          "description": "Offline-first events, signed tickets and QR reconciliation",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#f4f6f5",
+          "theme_color": "#164f47",
+          "lang": "en",
+          "scope": "/",
+          "icons": [
+            {
+              "src": "/icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "/icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any"
+            }
+          ]
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "offlineReload": true
+      },
+      {
+        "name": "chromium",
+        "route": "/?scanner=audit-measure",
+        "timings": {
+          "navigation": [
+            {
+              "domContentLoaded": 64.20000000298023,
+              "load": 64.29999999701977
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 96
+            }
+          ],
+          "longTasksSupported": true,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "index-Wqx_J_aZ.js",
+              "bytes": 602538
+            },
+            {
+              "name": "index-DpKjbyA2.css",
+              "bytes": 52804
+            }
+          ],
+          "fonts": "loaded"
+        },
+        "cache": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:4176/",
+            "entries": 18,
+            "bytes": 2055363
+          }
+        ],
+        "manifest": {
+          "name": "EntryLoop",
+          "short_name": "EntryLoop",
+          "description": "Offline-first events, signed tickets and QR reconciliation",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#f4f6f5",
+          "theme_color": "#164f47",
+          "lang": "en",
+          "scope": "/",
+          "icons": [
+            {
+              "src": "/icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "/icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any"
+            }
+          ]
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "offlineReload": true
+      },
+      {
+        "name": "webkit",
+        "route": "/welcome",
+        "timings": {
+          "navigation": [
+            {
+              "domContentLoaded": 65,
+              "load": 67
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-contentful-paint",
+              "ms": 156
+            }
+          ],
+          "longTasksSupported": false,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "index-DpKjbyA2.css",
+              "bytes": 52804
+            },
+            {
+              "name": "index-Wqx_J_aZ.js",
+              "bytes": 602538
+            },
+            {
+              "name": "LandingPage-DmLXoNwQ.css",
+              "bytes": 17174
+            },
+            {
+              "name": "LandingPage-CTLqQWJx.js",
+              "bytes": 167480
+            }
+          ],
+          "fonts": "loaded"
+        },
+        "cache": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:4176/",
+            "entries": 18,
+            "bytes": 2055363
+          }
+        ],
+        "manifest": {
+          "name": "EntryLoop",
+          "short_name": "EntryLoop",
+          "description": "Offline-first events, signed tickets and QR reconciliation",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#f4f6f5",
+          "theme_color": "#164f47",
+          "lang": "en",
+          "scope": "/",
+          "icons": [
+            {
+              "src": "/icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "/icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any"
+            }
+          ]
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "offlineReload": true
+      },
+      {
+        "name": "webkit",
+        "route": "/?scanner=audit-measure",
+        "timings": {
+          "navigation": [
+            {
+              "domContentLoaded": 83,
+              "load": 84
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-contentful-paint",
+              "ms": 109
+            }
+          ],
+          "longTasksSupported": false,
+          "longTasks": [],
+          "resources": [
+            {
+              "name": "index-DpKjbyA2.css",
+              "bytes": 52804
+            },
+            {
+              "name": "index-Wqx_J_aZ.js",
+              "bytes": 602538
+            }
+          ],
+          "fonts": "loaded"
+        },
+        "cache": [
+          {
+            "name": "workbox-precache-v2-http://127.0.0.1:4176/",
+            "entries": 18,
+            "bytes": 2055363
+          }
+        ],
+        "manifest": {
+          "name": "EntryLoop",
+          "short_name": "EntryLoop",
+          "description": "Offline-first events, signed tickets and QR reconciliation",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#f4f6f5",
+          "theme_color": "#164f47",
+          "lang": "en",
+          "scope": "/",
+          "icons": [
+            {
+              "src": "/icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "/icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any"
+            }
+          ]
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "offlineReload": true
+      }
+    ]
+  },
+  "qr": [
+    {
+      "browser": "chromium",
+      "build": {
+        "build": "5068c4c4357e",
+        "revision": "1eed2ef4fc2f36650a7c82275ba62185c0918a55",
+        "dirty": true
+      },
+      "beforeDecoder": [
+        {
+          "name": "index-Wqx_J_aZ.js",
+          "bytes": 602538
+        }
+      ],
+      "afterDecoder": [
+        {
+          "name": "index-Wqx_J_aZ.js",
+          "bytes": 602538
+        },
+        {
+          "name": "esm-6nV-LJEB.js",
+          "bytes": 26867
+        },
+        {
+          "name": "esm-BYPFX0se.js",
+          "bytes": 453908
+        }
+      ],
+      "generationWorkflowMs": 53,
+      "firstDecodeWorkflowMs": 54,
+      "offlineFirstDecode": true,
+      "physicalCamera": false
+    },
+    {
+      "browser": "webkit",
+      "build": {
+        "build": "5068c4c4357e",
+        "revision": "1eed2ef4fc2f36650a7c82275ba62185c0918a55",
+        "dirty": true
+      },
+      "beforeDecoder": [
+        {
+          "name": "index-Wqx_J_aZ.js",
+          "bytes": 0
+        }
+      ],
+      "afterDecoder": [
+        {
+          "name": "index-Wqx_J_aZ.js",
+          "bytes": 0
+        },
+        {
+          "name": "esm-6nV-LJEB.js",
+          "bytes": 0
+        },
+        {
+          "name": "esm-BYPFX0se.js",
+          "bytes": 0
+        }
+      ],
+      "generationWorkflowMs": 55,
+      "firstDecodeWorkflowMs": 63,
+      "offlineFirstDecode": true,
+      "physicalCamera": false
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "index.html",
+      "sha256": "46fb0e602c4403f24192c02b8fe5431db01a834f6429fc267b42b4398b0c6f6b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "da33927a1e54d141915e8336d8c69f4b12296e20c743af69ec72cd964f9f13be"
+    },
+    {
+      "path": "package.json",
+      "sha256": "318276923adaffd842f8be3d70b2342502bb6787800eb5f761b7b2b1085743b9"
+    },
+    {
+      "path": "public/fonts/IBMPlexSans-Regular.woff2",
+      "sha256": "ba711a3085ff9f27440b6b9c4550cfc47c97bf36591d5da958b975bb3add8c1a"
+    },
+    {
+      "path": "public/fonts/IBMPlexSans-SemiBold.woff2",
+      "sha256": "f78048030eab62e860efa39a0df79e2e5581bf122eb95b9bc42c0b8a4988d205"
+    },
+    {
+      "path": "public/fonts/OFL.txt",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "public/icon-192.png",
+      "sha256": "4db6313c7147b5ff67792a94362453b79721928c7b750ad9900c991743955b57"
+    },
+    {
+      "path": "public/icon-512.png",
+      "sha256": "e70bedcdacb2f4e2bfe6007a10e4eee9d4b71c830ba8dfe09736b9f3d3e36747"
+    },
+    {
+      "path": "public/website/exchange.png",
+      "sha256": "5660e8143f7ac9eee04c85e1f0b8c06d47d27db510e833c3aefd3603896dbac2"
+    },
+    {
+      "path": "public/website/guests.png",
+      "sha256": "3e7ae2d4c03e24f0cfafce1fac8c6bd6d614f02b647aabcabad2a5cb99d5011a"
+    },
+    {
+      "path": "public/website/overview.png",
+      "sha256": "a80c714456c88e3112dc150ddb6f21322a5e817ef0efc3ab40563d95d786e9cc"
+    },
+    {
+      "path": "public/website/ticket.png",
+      "sha256": "af1ebce0acdbea010314827e9b2de5dbf0a67fd17b9e6ffe38ea664edff87ea9"
+    },
+    {
+      "path": "scripts/prepare-staging.mjs",
+      "sha256": "71cdf236d6ee722ee404933ac14eedcd29ca167c04c77e9a7d4b2c52d132a714"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "sha256": "90b1736b41a36197c5f31bdbe2e79438f183056656771801a58bfdb022214418"
+    },
+    {
+      "path": "src/components/ui/lamp.tsx",
+      "sha256": "5e2824c9fb0e28a38215e65171f536f3f59cedb360e833f2ec74550763964b32"
+    },
+    {
+      "path": "src/components/ui/motion-footer.tsx",
+      "sha256": "9eaafc10ea4db84cf2a7897ece610c9766cf570114e1d2a2c5684ae3724306c3"
+    },
+    {
+      "path": "src/components/ui/skiper-ui/skiper26.test.tsx",
+      "sha256": "362e7ce929948327620e8368f6e2b9b16d680d24f14d07a45864a1dc4dc0f1d9"
+    },
+    {
+      "path": "src/components/ui/skiper-ui/skiper26.tsx",
+      "sha256": "e881d2830894aba823cb9a369c684f436957a2a5a80f65d25019ed08e19f5199"
+    },
+    {
+      "path": "src/features/attendees/csv.test.ts",
+      "sha256": "dddb177e6f5c06cdf26d52c816258c991828e3ba0f6ec4812b04378924d0f45a"
+    },
+    {
+      "path": "src/features/attendees/csv.ts",
+      "sha256": "af7ef9f773c78ab11cd1843ad84ff9a91b79a8bf8b970a603fcb9f9276e0e3c3"
+    },
+    {
+      "path": "src/features/check-in/domain/fixtures.ts",
+      "sha256": "eeec8a74f2c4356c8763f8521f6aca19b113467faf261bef606ca90326bc67c1"
+    },
+    {
+      "path": "src/features/check-in/domain/models.ts",
+      "sha256": "283ed5ba11006ef47981b5a6bbd1742e60f4194fdee2faa6d4236713c1e31cb5"
+    },
+    {
+      "path": "src/features/check-in/domain/reconcile.test.ts",
+      "sha256": "6cd98d7cb47a7081adaad525fdfc7d33bdc64bd7a364ee762d8c3514ed6913ad"
+    },
+    {
+      "path": "src/features/check-in/domain/reconcile.ts",
+      "sha256": "db7489cba82d6c25b0d6a1f46986645d2cfa884ce821d7a2a6b1c3d5209bb86a"
+    },
+    {
+      "path": "src/features/check-in/persistence/database.test.ts",
+      "sha256": "85b80f2b12617287cac619883d52abaecb2f2a13b0c9a9072222669b173165f3"
+    },
+    {
+      "path": "src/features/check-in/persistence/database.ts",
+      "sha256": "930d03ad91380df2b4f1de9debc7ebcda70a3d0ab726e4d1a1da80271117f10a"
+    },
+    {
+      "path": "src/features/events/models.ts",
+      "sha256": "2a93ec67ffa891b691f997a6cefc544253e2d40b4460c6fa9ca3d56714927722"
+    },
+    {
+      "path": "src/features/events/repository.test.ts",
+      "sha256": "c5d6884b6058c3bebe9cb221dfa5b17336cfe00550da2e48bbcf614b6c1112c8"
+    },
+    {
+      "path": "src/features/events/repository.ts",
+      "sha256": "73a8a09aa2938ed7339713914837302a7e8a577ce313b9442f98544f3385f1de"
+    },
+    {
+      "path": "src/features/product/AdmissionFeedback.tsx",
+      "sha256": "8fde78791e6da1bb37c6ca469805084cc79920761318d11e8239f3d22616293a"
+    },
+    {
+      "path": "src/features/product/AppUpdateNotice.tsx",
+      "sha256": "5132cfa0eb687ed24568fa7e9dd2aca642357cfa4edf618edcb59c8775fbc41b"
+    },
+    {
+      "path": "src/features/product/AttendanceReview.tsx",
+      "sha256": "5ed2ec1eb380141dfbcbc4a982be4b082a7ad0c3ef0f0b5424ac7afb852fb9f0"
+    },
+    {
+      "path": "src/features/product/AttendeeManager.tsx",
+      "sha256": "a7d205027f7ffb06317ca2259ea6526ac1610ef5fe63b53bd51c794b134dd962"
+    },
+    {
+      "path": "src/features/product/EnrollmentGuide.tsx",
+      "sha256": "0d7d72a9c5b6f49cc670e4de5e873869410f7ed3bb689ee5a6dd77d472cecb74"
+    },
+    {
+      "path": "src/features/product/EventDetail.tsx",
+      "sha256": "820cafb026f8b1f21e2b62ac96f3c88267bd70e70e653ecd12ad061fcec5ac54"
+    },
+    {
+      "path": "src/features/product/EventForm.test.tsx",
+      "sha256": "3b3d514af5db4ec0a3f3a3cdfc5ba640140a6fe754af8a78ea2fd292e7460f69"
+    },
+    {
+      "path": "src/features/product/EventForm.tsx",
+      "sha256": "1e7963a6b9d4de92a0c5ba5da8f12504e440d9062604df53b666caca7c4e8c3c"
+    },
+    {
+      "path": "src/features/product/EventList.tsx",
+      "sha256": "ab62b36687d8163b4873825c355a83508e2a50fd29730a678bd2f8566dcf0f3a"
+    },
+    {
+      "path": "src/features/product/EventOverview.tsx",
+      "sha256": "2ce71e77c359243e9302160014f69809fa9a2605194d647b4412b7396f88dfd7"
+    },
+    {
+      "path": "src/features/product/ExchangeGuide.tsx",
+      "sha256": "6014fab8635e96f6f0e6a4fe8b7e652658455ed63a7464da63e263e4f2465e96"
+    },
+    {
+      "path": "src/features/product/Feedback.tsx",
+      "sha256": "6db34c77eec51d9544f4d648742c447c98ea706d33bd10db543f08dca50654c5"
+    },
+    {
+      "path": "src/features/product/ProductApp.tsx",
+      "sha256": "b2c86cd3adb68356f075008d500760351107388ef5ab006a2887fbfebb84f095"
+    },
+    {
+      "path": "src/features/product/ProductExperience.test.tsx",
+      "sha256": "a0016a34150b51ab37845a2177be5bb1758e925163dd7ff92ca464b6dca16b17"
+    },
+    {
+      "path": "src/features/product/ProductUI.tsx",
+      "sha256": "62de09f4f29296dbb50c0654871e2c4678e95fbdc66aff2edbcb6311e31af713"
+    },
+    {
+      "path": "src/features/product/Provisioning.test.tsx",
+      "sha256": "caf7f8d22b06d32b69874603852dcc8b478db782e36766524169e427cff1b376"
+    },
+    {
+      "path": "src/features/product/Provisioning.tsx",
+      "sha256": "e83c4534ce4acc33dd1a7daab59ed7a1e6ae49af48b5187d21c0a2abe4d9afc5"
+    },
+    {
+      "path": "src/features/product/ScanInput.tsx",
+      "sha256": "903fa27570cbd0d3f3d276e6f1bd1c96066fa0bb5711873bf3879c27846e39d3"
+    },
+    {
+      "path": "src/features/product/ScanPage.tsx",
+      "sha256": "cca53c4cc61169bb683a945314b0204fae942dbd667c1c7b806a2b1ecf58b9f3"
+    },
+    {
+      "path": "src/features/product/ScannerAuthority.test.tsx",
+      "sha256": "12ff79c65b34da4b0a72ea66380d3440a88e471e9d1cd095093094c78c80cb4d"
+    },
+    {
+      "path": "src/features/product/ScannerAuthority.tsx",
+      "sha256": "3b9d2533f985b18fa6f61017bc1e9653280b15f9f1ffaa3b34f5b46899923c43"
+    },
+    {
+      "path": "src/features/product/SecureSyncPanel.test.tsx",
+      "sha256": "0485e22680149df0a98c255001d0b7bd6e50b6a018f60ef9ab6d69024bfd8ccf"
+    },
+    {
+      "path": "src/features/product/SecureSyncPanel.tsx",
+      "sha256": "15ddc3938a86981f6007b3f4b5bb2f28f2afd85a248a906ea68a3bc06d55f70e"
+    },
+    {
+      "path": "src/features/product/SecurityTransfer.test.tsx",
+      "sha256": "8afee7ba5dfc43d71d211595b3c4dda7a0f2feb042a55cb9d4b0c61d33d82007"
+    },
+    {
+      "path": "src/features/product/SecurityTransfer.tsx",
+      "sha256": "e40ef06eeb7c1cfbd7823296c7bd2d5faa8775a14b4a59c0c8e31d8ddeb42d35"
+    },
+    {
+      "path": "src/features/product/StorageFailure.test.tsx",
+      "sha256": "49864a779620111764f9d52a66f4fc34faef8bf9083c1b62115e7cbfde75c4c7"
+    },
+    {
+      "path": "src/features/product/StorageFailure.tsx",
+      "sha256": "e473d05cca2a01f02de6c9db880c167dbb298dcb20e068a9fc43b204d4b2a57f"
+    },
+    {
+      "path": "src/features/product/TicketManager.tsx",
+      "sha256": "32ed0dfb7c4dd2b8242a8b011d8229cc3472728dd233edb996920f134d1bf8ba"
+    },
+    {
+      "path": "src/features/product/WorkspaceLaunch.test.tsx",
+      "sha256": "6a6ce50a02d8f82add7a0d412cf12006bfaecb6407337358fc102a0fdcab9ef2"
+    },
+    {
+      "path": "src/features/product/WorkspaceLaunch.tsx",
+      "sha256": "ae093fe027cff035fb3186eeea277360731791812cf7d69e99dcb5dc8d103c21"
+    },
+    {
+      "path": "src/features/product/WorkspaceStorage.tsx",
+      "sha256": "4efc2150c19526d73a21508fb6a59a89c7fe20356c43304df50c0a36c265340c"
+    },
+    {
+      "path": "src/features/product/product.css",
+      "sha256": "04883836c11c6e946ee025f62a8120cd27cbf3859368b0a359fd63778014dd22"
+    },
+    {
+      "path": "src/features/product/shared.test.tsx",
+      "sha256": "01eebeb0fb01282a11a49a8ec2a3ae0818f282b93a930a325a7a718d09ff0bd9"
+    },
+    {
+      "path": "src/features/product/shared.ts",
+      "sha256": "ac432123594ba15ab6145942d84739ea0a6082a36decc06a0df1fe5279664b0b"
+    },
+    {
+      "path": "src/features/security/authority.ts",
+      "sha256": "ea960625dee0bc5b49518ed241ee6e12a5a8c7c376eb5a5c81e4b154a88fac11"
+    },
+    {
+      "path": "src/features/security/exchange.ts",
+      "sha256": "35431f9074f95119969c97e6247cde8cb388697eab8fae9d9d1143020e18f9ed"
+    },
+    {
+      "path": "src/features/security/models.ts",
+      "sha256": "8bcb7fd797e13d759d9a8a59ca800fd2b19939291a614938ca3ae64c312560cf"
+    },
+    {
+      "path": "src/features/security/operations.ts",
+      "sha256": "1808ed19d180255908be2946f126021ade3e77dc0a229659b1e629b539939c8a"
+    },
+    {
+      "path": "src/features/security/security.test.ts",
+      "sha256": "04c5ab74990f0fa24dfed8123bec3ae0f75571304cf3a2ad8b7369910d5daee7"
+    },
+    {
+      "path": "src/features/storage/backup.ts",
+      "sha256": "f79b6636502f28796455fe3958a1eb3bb4b70a2b66857f4a0d6adaf38da39750"
+    },
+    {
+      "path": "src/features/storage/build.ts",
+      "sha256": "db8ad96b2f9b70046a1c2870b3e05c44cceedeedb640b78820cde98f8d3ce920"
+    },
+    {
+      "path": "src/features/storage/health.ts",
+      "sha256": "510be4caf6ca4282ce058a22f295d89f8b75b4bd325e7ecd0423107f329daf0a"
+    },
+    {
+      "path": "src/features/storage/reliability.test.ts",
+      "sha256": "6f4b9e67d910433348f856fe1b4023f0e5fb6d42c7d8573bdc5f55e14fb7aad1"
+    },
+    {
+      "path": "src/features/storage/schema.ts",
+      "sha256": "f78eff5b6af162211b1ec8fa570c4f0a3fecff2fee6479dead9bbcc1accde4d7"
+    },
+    {
+      "path": "src/features/storage/workspaces.ts",
+      "sha256": "992996c3b7b0848e674012bb493781ae73c6a349f801b0f43450da1241376828"
+    },
+    {
+      "path": "src/features/sync/CameraScanner.test.tsx",
+      "sha256": "67d2064ad2aaac1a96dad5849a8c8097051e65226a5a1c11308a78511857b0b5"
+    },
+    {
+      "path": "src/features/sync/CameraScanner.tsx",
+      "sha256": "7338786a9900691fbf8c6f25d8a36b24e86fcedc815a1ea59cb76f8c4975cbf0"
+    },
+    {
+      "path": "src/features/sync/QrDisplay.tsx",
+      "sha256": "f8ace12ec415061daf6010ade42180117c9ea16945c23eea1d2b6c6c75822e1f"
+    },
+    {
+      "path": "src/features/sync/TransferPanel.tsx",
+      "sha256": "c744e7d90189975e733aa53f713798ec679b4273b12a0d228551f114e259d501"
+    },
+    {
+      "path": "src/features/sync/codec.test.ts",
+      "sha256": "73de517567d05069e39d4cc711c274ce300913a32231e92e29403ac4d0b347a8"
+    },
+    {
+      "path": "src/features/sync/codec.ts",
+      "sha256": "e9a374af1672d6d23796a8a1634c451bd8ac2cdc8c3320b3e57d680fb6d701ae"
+    },
+    {
+      "path": "src/features/sync/optical.test.ts",
+      "sha256": "7324b68ef0b402277f1e08c36f377b46b6f777a1bdb8f18d3366885b05ecc681"
+    },
+    {
+      "path": "src/features/sync/optical.ts",
+      "sha256": "50679aae29ab5506e153179c6ce025070dc22ec044dbb8b6e6b0624035a31974"
+    },
+    {
+      "path": "src/features/sync/qr-render.ts",
+      "sha256": "5484b3aaaec135a98b12542683a796e98465eb8f8df6a35303c58500d4a3604e"
+    },
+    {
+      "path": "src/features/sync/qr.ts",
+      "sha256": "86ae3002caaec32d0380a2196d2d414c52fdaeb2d5e5c4e545a5fb88309dd33e"
+    },
+    {
+      "path": "src/features/sync/rejection.ts",
+      "sha256": "1521a2583c086ada3fb4cb50084be32fdff65eb3675a61b1c9754cc2335485cb"
+    },
+    {
+      "path": "src/features/tickets/export.test.ts",
+      "sha256": "2b278084db057d4636f7d17a18cfe6d855a11e565ab98420971705587637344a"
+    },
+    {
+      "path": "src/features/tickets/export.ts",
+      "sha256": "54c1b32755b8d489e8a6cc8ff837a7918da1049a624b41233766c27aeb4c5857"
+    },
+    {
+      "path": "src/features/tickets/key-models.ts",
+      "sha256": "d3e6dfa014a01d5b518d8376e8f062783664ba7ef6895fc7ff12a4543b0d02e5"
+    },
+    {
+      "path": "src/features/tickets/signatures.test.ts",
+      "sha256": "2b0652fe36aec5f38fdd0ac49fd47eedbdbfabf0d715e56f6772619943a0f4ea"
+    },
+    {
+      "path": "src/features/tickets/signatures.ts",
+      "sha256": "c3e3d34f45498a311e17cdf552016d2e9239813e0b98b9b4487df6f534ae2cc7"
+    },
+    {
+      "path": "src/features/website/JourneyExplorer.tsx",
+      "sha256": "1b451054b8ab04f1cac357046142cd7c8273a9baba6633fe7dfe423b9cff5894"
+    },
+    {
+      "path": "src/features/website/LandingPage.tsx",
+      "sha256": "ba92dc1f6ef45385c183cbfdbba6f3fe707b61e72422d007767ed5138b6198a7"
+    },
+    {
+      "path": "src/features/website/WebsiteEntry.tsx",
+      "sha256": "893b3587d3d8222a55c2170711281cac21ce54bed45e86453465dba66cb52bc4"
+    },
+    {
+      "path": "src/features/website/website.css",
+      "sha256": "9f9d7ba08667d7eb3c09842672c552a2413a272c175e30bd312d876f7825d1cc"
+    },
+    {
+      "path": "src/features/workbench/OperationsLedger.tsx",
+      "sha256": "62d7719f43d6b65f462ab87f43c4be78c31b98c23be9565ebe66b6f6fb3fe893"
+    },
+    {
+      "path": "src/features/workbench/Workbench.test.tsx",
+      "sha256": "48e47f5bfbda01cb213b43fa37101641cfdd65c8a5e133198ce6545d18eec780"
+    },
+    {
+      "path": "src/features/workbench/Workbench.tsx",
+      "sha256": "796eb77d3ded049d801f4774c4da48438316640f4fa0974bb6a410de14f1f356"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "sha256": "c407b940a1b71992691321d7162086f17af79fa371d0e4693926714048699b63"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "7891b0841c5eed581cd701d4eafb1b7fa8a9dc16f02ebfe94ef72fc29c635b87"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "5695cf1860a1c1f5805cbec6a3571c03fbf09fc11f22d285575afab00c2442e0"
+    },
+    {
+      "path": "src/test/optical-fixtures.ts",
+      "sha256": "840dd9fdaaacde06bbb1cdcde79cdbc1a2dd303d57444a3ee387b7ed2b0d6482"
+    },
+    {
+      "path": "src/test/records.ts",
+      "sha256": "a9cdd89571ca0a5abade894396b5d55ffb0ad66d25d3ab7dcec2eebc8e808f1b"
+    },
+    {
+      "path": "src/test/setup.ts",
+      "sha256": "ffef2813ed486e9c6d9ba5cd81dcfc6d2fba2a3167da86f7b71770e0c7e24424"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "54fbb60c7056e103f2f451971b48d2647ad605b0b1cf88ef0bfe6a23e3b3ce65"
+    }
+  ],
+  "invariantFiles": [
+    {
+      "path": "src/features/check-in/domain/models.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "283ed5ba11006ef47981b5a6bbd1742e60f4194fdee2faa6d4236713c1e31cb5"
+    },
+    {
+      "path": "src/features/check-in/domain/reconcile.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "db7489cba82d6c25b0d6a1f46986645d2cfa884ce821d7a2a6b1c3d5209bb86a"
+    },
+    {
+      "path": "src/features/check-in/persistence/database.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "930d03ad91380df2b4f1de9debc7ebcda70a3d0ab726e4d1a1da80271117f10a"
+    },
+    {
+      "path": "src/features/storage/schema.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "f78eff5b6af162211b1ec8fa570c4f0a3fecff2fee6479dead9bbcc1accde4d7"
+    },
+    {
+      "path": "src/features/storage/health.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "510be4caf6ca4282ce058a22f295d89f8b75b4bd325e7ecd0423107f329daf0a"
+    },
+    {
+      "path": "src/features/storage/backup.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "f79b6636502f28796455fe3958a1eb3bb4b70a2b66857f4a0d6adaf38da39750"
+    },
+    {
+      "path": "src/features/storage/workspaces.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "992996c3b7b0848e674012bb493781ae73c6a349f801b0f43450da1241376828"
+    },
+    {
+      "path": "src/features/security/models.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "8bcb7fd797e13d759d9a8a59ca800fd2b19939291a614938ca3ae64c312560cf"
+    },
+    {
+      "path": "src/features/security/authority.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "ea960625dee0bc5b49518ed241ee6e12a5a8c7c376eb5a5c81e4b154a88fac11"
+    },
+    {
+      "path": "src/features/security/operations.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "1808ed19d180255908be2946f126021ade3e77dc0a229659b1e629b539939c8a"
+    },
+    {
+      "path": "src/features/security/exchange.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "35431f9074f95119969c97e6247cde8cb388697eab8fae9d9d1143020e18f9ed"
+    },
+    {
+      "path": "src/features/tickets/signatures.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "c3e3d34f45498a311e17cdf552016d2e9239813e0b98b9b4487df6f534ae2cc7"
+    },
+    {
+      "path": "src/features/sync/optical.ts",
+      "unchangedSinceAuditStart": true,
+      "sha256": "50679aae29ab5506e153179c6ce025070dc22ec044dbb8b6e6b0624035a31974"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "index.html",
+      "sha256": "fadf0acaa9715f39d40624afd78121410525978c461709905bb7bf7086738339"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "6ba6d739138c07ca3e2bdd28270ea776ce2285906090ad7ac87dc36688f3c14e"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "3f641c55f790c2dc0640810d518db37e45b6762cf21fc7c65bb55305f39fd788"
+    },
+    {
+      "path": "assets/LandingPage-CTLqQWJx.js",
+      "sha256": "82c9770d9bc0648e2f91526ad1214ec854b31c09baec9b44261106135acb174a"
+    },
+    {
+      "path": "assets/LandingPage-DmLXoNwQ.css",
+      "sha256": "81b7c9a13fd8e9493606ee52482ded32d8d5a32e0416efb079c2979080c19d0e"
+    },
+    {
+      "path": "assets/esm-6nV-LJEB.js",
+      "sha256": "053d706f36f866b54c390520e0d9d49d9f7e38c4d428460c12d918ea0c5d3410"
+    },
+    {
+      "path": "assets/esm-BYPFX0se.js",
+      "sha256": "f8f1fed0b50f2b6807820b074f36c8b7b334b6e456c7affe0e4577bdad460716"
+    },
+    {
+      "path": "assets/index-DpKjbyA2.css",
+      "sha256": "3e66df495ac8c318700ba15e6d581f64e341654cd76221514f1ec78548983197"
+    },
+    {
+      "path": "assets/index-Wqx_J_aZ.js",
+      "sha256": "f7e1d9f1a4b714b245794352c62f53c4fb48c03625e7ffc9e24148dbd4c6f524"
+    }
+  ],
+  "changedFilesSinceBaseline": [
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/ARCHITECTURE.md",
+    "docs/DECISIONS.md",
+    "docs/DEVELOPMENT_LOG.md",
+    "docs/FINAL_RELEASE_VERIFICATION.md",
+    "docs/ROADMAP.md",
+    "docs/THIRD_PARTY_PACKAGES.json",
+    "docs/THREAT_MODEL.md",
+    "index.html",
+    "package-lock.json",
+    "src/components/ui/motion-footer.tsx",
+    "src/components/ui/skiper-ui/skiper26.test.tsx",
+    "src/components/ui/skiper-ui/skiper26.tsx",
+    "src/features/product/EventList.tsx",
+    "src/features/product/ProductApp.tsx",
+    "src/features/product/SecureSyncPanel.test.tsx",
+    "src/features/product/SecureSyncPanel.tsx",
+    "src/features/product/WorkspaceStorage.tsx",
+    "src/features/product/product.css",
+    "src/features/product/shared.test.tsx",
+    "src/features/sync/CameraScanner.test.tsx",
+    "src/features/sync/CameraScanner.tsx",
+    "src/features/website/LandingPage.tsx",
+    "src/features/website/website.css",
+    "tests/events.spec.ts",
+    "tests/offline.spec.ts",
+    "tests/qr-optimization.spec.ts",
+    "tests/reliability-helpers.ts",
+    "tests/reliability-update.spec.ts",
+    "tests/reliability.spec.ts",
+    "tests/simple-workspace.spec.ts",
+    "tests/stage3-readiness.spec.ts",
+    "tests/stage4.spec.ts",
+    "tests/website.spec.ts"
+  ],
+  "reliabilityGate": "FAILED: original missing-event incident remains unexplained",
+  "physicalCamera": "unverified",
+  "deploymentPerformedByAudit": false,
+  "pushPerformedByAudit": false
+}
