@@ -90,3 +90,7 @@ The user supplied the overhead lamp and cinematic footer component references. C
 ## Skiper UI theme toggle
 
 The EntryLoop theme transition is an original, local implementation informed by [Skiper UI's theme toggle, component 26](https://skiper-ui.com/v1/skiper26). The source component credits Skiper UI and its inspiration, rudrodip's theme-toggle-effect; those attributions are retained here. EntryLoop uses its existing URL-based theme state and native View Transitions API, without importing the demo, its GIFs, or its theme provider.
+
+## Final engineering audit · December 3, 2026
+
+Codex assisted with this local engineering audit, regression tests, plain-language copy and documentation. The existing supplied, unreferenced Skiper demo uses framer-motion 14.14.0 (MIT), lucide-react 1.87.0 (ISC) and next-themes 0.4.6 (MIT); these dependencies were already present at audit start and are not imported by the operational/website application graph. No demo GIF was added to the shipped app. Preserve the supplied component attribution and review its redistribution terms. Compatible lockfile updates include cross-spawn 7.1.2 and terser 5.51.4; the transitive declared-license inventory was regenerated from the lockfile. See [the release report](docs/FINAL_RELEASE_VERIFICATION.md) for residual advisories; no independent security or competition-compliance approval is claimed.

@@ -199,3 +199,7 @@ AI-assisted integration of supplied lamp/footer references using design-taste-fr
 ## December 3, 2026 — organizer and check-in
 
 AI-assisted simplification using design-taste-frontend and Ponytail: horizontal shell, compact real metrics, visible wrapping tabs, clear next task and focused scan surface. Browser regression caught and led to fixing conditional approval-panel remounting; failure traces preserved. Existing signing, storage and optical code unchanged. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md) for final evidence. Reliability gate remains FAILED.
+
+## Final engineering audit · December 3, 2026
+
+Executed the final engineering audit and simplified the organizer/check-in entry screen. Fixed baseline theme-demo compilation/lint issues and system-theme toggle, handled rejected camera callbacks, and hid stale exchange QR codes after failure. Added targeted regression coverage and compatible lockfile patches. Concurrent edits/builds invalidated the first browser run; preserved failure traces and verified an isolated source/build snapshot. Exact results, artifact identity, timings and limits are in [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md). Historical persistence gate remains FAILED. Codex assisted; no physical camera, production deployment, push or real-data repair was performed.

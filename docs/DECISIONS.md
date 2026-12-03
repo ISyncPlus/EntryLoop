@@ -105,3 +105,7 @@ Reuse GSAP and native conic gradients under Tailwind v4; retain the existing foo
 ## December 3, 2026 — simplify operational presentation
 
 Selected Editorial greeting (323926564) with the no-sidebar shell for two primary destinations. Keep one prominent next action and a focused scan panel; preserve actual counts, visible conflicts/errors and operable detail disclosures. Keep approval mounted at a stable position during enrollment. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).
+
+## Final engineering audit · December 3, 2026
+
+Use plain task labels (Events, Check-in, Device help) and native disclosures for diagnostics. Keep missing-event warnings and records-backup limits readable. Apply compatible dependency patches; do not force a service-worker-toolchain downgrade to silence npm audit. Verify a frozen local artifact when concurrent edits/builds invalidate a run. See [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md).

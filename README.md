@@ -1,4 +1,4 @@
-# EntryLoop · Stage 4 product experience
+# EntryLoop
 
 EntryLoop manages local events, issues signed QR tickets and reconciles check-ins between disconnected entrances through QR codes. Phase 2B adds event-scoped scanner authorization, signed admissions, revocation policies and resumable authenticated optical exchange. No backend, Wi-Fi, Bluetooth or internet is needed for the prepared core workflow.
 
@@ -42,7 +42,7 @@ Event management opens Overview; use Guest list to add/import/issue. Optional au
 Node 22.12+ and npm (validated with Node 24.20.0):
 
 ```sh
-cd /Users/InhouseHQ/Desktop/EntryLoop
+cd /Users/InhouseHQ/Desktop/EntryLoop-master
 npm ci
 npm run dev -- --host 127.0.0.1
 ```
@@ -54,7 +54,7 @@ npm run build
 npm run preview -- --port 4173 --strictPort
 ```
 
-Open `http://127.0.0.1:4173/`, wait for **App resources cached**, then normally reload. Camera, WebCrypto and service workers require HTTPS or localhost. A phone visiting an HTTP LAN IP is not localhost. [TESTING_PHASE_2B.md](docs/TESTING_PHASE_2B.md) includes the supported manual local-TLS procedure. No deployment was performed.
+Open `http://127.0.0.1:4173/`, wait for **App saved for offline use**, then normally reload. Camera, WebCrypto and service workers require HTTPS or localhost. A phone visiting an HTTP LAN IP is not localhost. [TESTING_PHASE_2B.md](docs/TESTING_PHASE_2B.md) includes the supported manual local-TLS procedure. No deployment was performed.
 
 ```sh
 PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium webkit
@@ -67,14 +67,16 @@ The gate runs strict TypeScript, lint, formatting, unit/integration tests, fresh
 
 | Route                  | Purpose                                                                                |
 | ---------------------- | -------------------------------------------------------------------------------------- |
-| `/`                    | Organizer events                                                                       |
+| `/?scanner=<workspace>` | Organizer events in an explicit local workspace |
+| `/start` | Explicit app launch and safe workspace selection |
+| `/` and `/welcome`     | Read-only product website                                                              |
 | `/events/new`          | Create event and local organizer key                                                   |
 | `/events/<event UUID>` | Guests, signed tickets, scanner provisioning/enrollment/revocation and guarded editing |
 | `/scan`                | Event-package import and prepared events                                               |
 | `/scan/<event UUID>`   | Authorized ticket admission, local trusted totals, evidence and authenticated sync     |
 | `/dev/workbench`       | Clearly labeled synthetic Phase 1 experiment, retaining unsigned v1 exchange           |
 
-Bare launches reopen the sole existing workspace or ask you to choose; each normal navigation URL carries its workspace explicitly. **Storage context and recovery** shows origin/database/build, existing-workspace discovery, persistence status and key-free exports. A scanner-only event does not appear as an organizer event.
+The public `/` and `/welcome` routes do not open application storage. **Open app** uses `/start`: it selects the sole existing workspace, asks when several exist, or chooses fresh main only after a successful empty inventory. Operational links retain their explicit workspace. **Device help → Technical details** shows origin/database/build and saved-workspace discovery. Device help also offers storage-retention help and a records backup that excludes private signing keys. A scanner-only event does not appear as an organizer event.
 
 Use `?scanner=organizer`, `?scanner=gate-a`, `?scanner=gate-b` for isolated desktop test databases. Same-profile tabs intentionally share data. **Profiles are namespaces, not authorization or separate physical devices.** Theme links retain `?theme=light|dark`. The additive Dexie v3 migration preserves the original database names, organizer keys, tickets and all historical logs.
 
@@ -151,3 +153,7 @@ The lamp storytelling section and cinematic footer are available locally; see [t
 ## Simpler organizer and check-in
 
 The local operational UI now uses a compact event workspace and focused scan panel. See [design, screenshots and validation](docs/ORGANIZER_UI_REFRESH.md). The unexplained persistence reliability gate remains FAILED.
+
+## Final local release review · December 3, 2026
+
+[Release verification and remaining blockers](docs/FINAL_RELEASE_VERIFICATION.md) records the final audit, simple product wording, regression fixes, dependency findings and production-browser evidence. The original missing-event incident remains unexplained and the reliability gate remains **FAILED**. Local test success does not authorize deployment or establish physical-camera acceptance.

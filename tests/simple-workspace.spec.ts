@@ -48,6 +48,22 @@ test('event list uses simple guidance and keeps technical information behind Dev
   await expect(page.getByText('Database', { exact: true })).toBeHidden();
   await page.getByText('Technical details', { exact: true }).click();
   await expect(page.getByText('Database', { exact: true })).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Find saved workspaces', exact: true })
+    .click();
+  await expect(page.getByTestId('workspace-inventory')).toContainText(profile);
+  await page.evaluate(() => {
+    indexedDB.databases = async () => {
+      throw new Error('Workspace search failed');
+    };
+  });
+  await page
+    .getByRole('button', { name: 'Find saved workspaces', exact: true })
+    .click();
+  await expect(page.getByRole('alert')).toContainText(
+    'Workspace search failed',
+  );
+  await expect(page.getByTestId('workspace-inventory')).toHaveCount(0);
   const after = await nativeSnapshot(page, profile);
   expect(after).toEqual(before);
 });

@@ -51,3 +51,7 @@ Lamp/storytelling and footer implemented locally. Full master-brief rendered con
 ## December 3, 2026 — operational UI simplification
 
 Organizer/check-in presentation simplified locally. Human novice and physical camera acceptance, full attendee-pass redesign and the unresolved persistence incident remain outstanding. No protocol change or deployment. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).
+
+## Final engineering audit · December 3, 2026
+
+Complete local engineering verification and plain-language copy only. Public release remains on hold until the original persistence incident is explained/accounted for and the required physical-device acceptance is completed. Track remaining build-tool advisories and optional bundle/demo cleanup separately. No deployment, push, backend or production-data change. See [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md).

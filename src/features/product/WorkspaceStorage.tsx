@@ -156,6 +156,7 @@ function StorageTools({
           disabled={busy}
           onClick={() =>
             void run(async () => {
+              setInventory(null);
               setInventory(await workspaceInventory());
             })
           }

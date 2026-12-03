@@ -161,8 +161,14 @@ export function ProductApp({ db }: { db: EntryLoopDB }) {
               const button = event.currentTarget.getBoundingClientRect();
               const startRadius =
                 Math.hypot(
-                  Math.max(Math.abs(x - button.left), Math.abs(button.right - x)),
-                  Math.max(Math.abs(y - button.top), Math.abs(button.bottom - y)),
+                  Math.max(
+                    Math.abs(x - button.left),
+                    Math.abs(button.right - x),
+                  ),
+                  Math.max(
+                    Math.abs(y - button.top),
+                    Math.abs(button.bottom - y),
+                  ),
                 ) + 1;
               const radius = Math.hypot(
                 Math.max(x, window.innerWidth - x),

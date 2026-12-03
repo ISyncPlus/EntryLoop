@@ -14,6 +14,14 @@
   line-height: 1.55;
   overflow: clip;
 }
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.entryloop-site[data-motion='on']) {
+    scroll-behavior: smooth;
+  }
+  :root:has(.entryloop-site[data-motion='off']) {
+    scroll-behavior: auto;
+  }
+}
 .entryloop-site * {
   box-sizing: border-box;
 }

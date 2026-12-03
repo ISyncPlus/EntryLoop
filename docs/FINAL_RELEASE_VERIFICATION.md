@@ -1,0 +1,45 @@
+# Final release verification · December 3, 2026
+
+**Recommendation: HOLD public release.** The reported organizer-event disappearance remains unexplained. Its reliability gate is **FAILED**, independently of automated test results. Physical camera/mobile/PWA and first-time-user acceptance remain unverified. No deployment, push, production-data repair or private-key export was performed.
+
+## Findings and fixes
+
+| Severity                            | Finding                                                                                                 | Result                                                                                                                                                                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Release blocker                     | Historical event/access loss has no established cause or accounted-for original records/authority.      | Unresolved. Reviewed initialization, schemas, namespaces, connections, transactions, SW lifecycle, incident evidence and recovery limits. No deletion/eviction diagnosis inferred from an empty table or current disk space.  |
+| High: build blocker                 | Supplied Skiper demo failed TypeScript (two unused declarations), then lint (three errors).             | Fixed unused declarations, component-only exports and redundant derived theme state; formatted the component.                                                                                                                 |
+| Critical: development tool advisory | npm initially reported 14 affected packages: one critical and 13 moderate.                              | Compatible lockfile patches, including cross-spawn 7.1.2 and terser 5.51.4, removed the critical finding. Four moderate build-package findings remain.                                                                        |
+| Medium                              | A rejected camera consumer promise escaped the scanner callback without user feedback.                  | Failure is caught and displayed; regression verifies error feedback and stopped decoder controls. This unit test uses mocked camera plumbing.                                                                                 |
+| Medium                              | A failed replacement receiving request redisplayed the prior outgoing QR after pending state ended.     | Errors/pending work suppress outgoing codes; explicit saved-exchange selection can resume. Selection is disabled during work. Regression added.                                                                               |
+| Low                                 | The unused demo toggled a system-resolved dark theme back to dark.                                      | Toggle uses the resolved theme; regression added. This demo is not imported by the app.                                                                                                                                       |
+| Low                                 | Organizer entry copy exposed too much implementation vocabulary; static social sharing text was absent. | Events / Check-in / Device help; nested Technical details, concise empty state and backup guidance; basic Open Graph/Twitter text metadata. Recovery errors and independent fingerprint verification remain visible/required. |
+
+The first browser run ended **83 passed, 3 failed**: both engines hit a synchronous URL assertion during asynchronous theme switching; a WebKit page also failed to load the lamp while the shared `dist` changed. Traces are retained. The URL assertion now waits for the same expected URL. A frozen source/build and dedicated port remove shared-build interference; no assertions or security checks were dropped.
+
+## Executed verification
+
+FINAL_VALIDATION
+
+The browser suite exercises organizer creation/edit conflicts, CSV preview/duplicates, signed issuance/download/print markup, package pinning with full fingerprints, enrollment, valid/invalid/unauthorized/tampered/duplicate admission, revocation, reload/process restart, interrupted signed exchange, missing batches, replay/idempotency, bidirectional content-root convergence and preserved duplicate conflicts. The seven-attendee scenario uses an organizer plus two isolated entrances, disconnects them after preparation and returns records to the organizer. Both engines decode actual generated/downloaded/screenshot QR pixels, including legacy JSON and compact ELQ1. Security checks are real application logic, not mocked successes.
+
+Actual browser storage tests cover native versions 10/20/30, unknown versions/index mismatches, same/different profiles, concurrent tabs, injected read/write failures, orphaned records and compatible waiting-SW updates. They preserve identities and compare records, not merely totals. The original incident itself was not reproduced or explained. Existing incident evidence: [PERSISTENCE_AUDIT.md](PERSISTENCE_AUDIT.md), [PERSISTENCE_RECOVERY.md](PERSISTENCE_RECOVERY.md).
+
+Reviewed source/config includes routing/bootstrap, domain reconciliation, Dexie/schema/health/export, event/CSV/ticket services, native crypto/authorization/revocation, signed exchange, frozen optical parsing, QR generation/reading, operational UI, marketing motion, SW/PWA and staging allowlist. No additional authorization bypass or real-event destructive mutation was reproduced. This is an engineering review, not independent security certification.
+
+## Performance and production configuration
+
+FINAL_PERFORMANCE
+
+The landing page is lazy but still downloads the eager operational entry bundle; operational routes are not separately split. The supplied unreferenced demo retains framer-motion/lucide/next-themes install dependencies and placeholder/GIF source, outside the shipped import graph. Optional bundle/demo cleanup remains deferred; no new animation package was introduced by this audit.
+
+Vercel SPA rewrite is present and exercised by the local HTTP/update fixture, including direct route refreshes. HTTPS or localhost is required for native crypto, camera and SW. Manifest, local icons/fonts, registration and offline cache were inspected. Real mobile installation, permission UX and deployed-origin/CDN/header behavior were not verified. Basic social text exists; live social-card rendering/custom share imagery was not tested. Local preview results do not establish deployment equivalence.
+
+## Remaining risks and changed files
+
+- **Reliability release blocker:** obtain the original context inventory/records backup without clearing data, account for original authority, and establish an evidence-backed cause before clearing the incident gate.
+- **Moderate build dependencies:** glob/minimatch propagate through workbox-build and vite-plugin-pwa. Production-only npm audit reports **0** known findings; full audit reports **4 moderate, 0 high, 0 critical** affected packages. npm's proposed forced PWA-tool downgrade was not applied. These packages execute during development/build; no deployed-browser reachability was found. References: [glob cancellation](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), [minimatch amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249), [minimatch escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4). An advisory-free audit would not prove security.
+- Physical Android/iOS/Mac cameras, real mobile/PWA partition behavior, optics/throughput, novice usability, event-scale storage/load and independent security review remain unverified. Disconnected duplicates, delayed revocations and non-recoverable lost signing authority remain product limits.
+
+Changes: `skiper26.tsx` and its test; `CameraScanner.tsx` and test; `SecureSyncPanel.tsx` and test; product shell/list/storage copy and disclosures; `index.html`; compatible `package-lock.json` patches; browser selectors, wait handling, isolated-origin/build overrides and plain-copy regression. Concurrent user theme/footer/navigation edits were preserved and included in the stated snapshot. No domain, database schema/name, key, signature or ELQ1 format change. README, architecture, decisions, threat model, roadmap, development log, notices and lockfile-derived license inventory were updated. AI assistance is recorded in THIRD_PARTY_NOTICES.md.
+
+Evidence stays local under `.cache/final-audit/`: source/build snapshot, first-run traces/logs, dependency JSON, performance JSON and screenshots. Snapshot identity is recorded below; later source changes require validation and are not covered merely because this snapshot passed.

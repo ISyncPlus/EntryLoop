@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import type { MouseEvent } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
@@ -52,21 +51,6 @@ export default function LandingPage() {
   const [paused, setPaused] = useState(false);
   const organizerHref = entryHref('organizer'),
     staffHref = entryHref('staff');
-  const scrollToSection = (event: MouseEvent<HTMLAnchorElement>) => {
-    const targetId = event.currentTarget.hash.slice(1);
-    const target = document.getElementById(targetId);
-    if (!target) return;
-    event.preventDefault();
-    const reducedMotion =
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    target.scrollIntoView({
-      behavior: paused || reducedMotion ? 'instant' : 'smooth',
-      block: 'start',
-    });
-    const url = new URL(window.location.href);
-    url.hash = targetId;
-    window.history.replaceState(null, '', url);
-  };
   useEffect(() => {
     const previous = document.title;
     document.title = 'EntryLoop — Keep the doors open';
@@ -142,15 +126,9 @@ export default function LandingPage() {
           EntryLoop<span aria-hidden="true">↗</span>
         </a>
         <nav aria-label="Website">
-          <a href="#how-it-works" onClick={scrollToSection}>
-            How it works
-          </a>
-          <a href="#start" onClick={scrollToSection}>
-            Your role
-          </a>
-          <a href="#questions" onClick={scrollToSection}>
-            Questions
-          </a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#start">Your role</a>
+          <a href="#questions">Questions</a>
         </nav>
         <div className="site-nav-actions">
           <Button asChild>

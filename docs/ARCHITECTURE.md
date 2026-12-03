@@ -169,3 +169,7 @@ Stage 5A adds loading/storage-error gates to ScannerAuthority and SecureSyncPane
 ## Organizer UI refresh — December 3, 2026
 
 Presentation now uses a centered horizontal shell and progressive technical disclosures. Scanner approval remains one stable mounted component across authorization changes. Storage, crypto and transport services are unchanged. See [ORGANIZER_UI_REFRESH.md](ORGANIZER_UI_REFRESH.md).
+
+## Final engineering audit · December 3, 2026
+
+Device help separates plain storage/backup guidance from nested technical diagnostics; recovery-required states still gate writes and open their details. Camera callback failures are surfaced. Failed/pending exchange actions hide outgoing codes; saved exchanges remain resumable. No domain, schema, key, signature or optical-format change. See [FINAL_RELEASE_VERIFICATION.md](FINAL_RELEASE_VERIFICATION.md).
