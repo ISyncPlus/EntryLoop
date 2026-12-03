@@ -65,16 +65,16 @@ The gate runs strict TypeScript, lint, formatting, unit/integration tests, fresh
 
 ## Routes and storage
 
-| Route                  | Purpose                                                                                |
-| ---------------------- | -------------------------------------------------------------------------------------- |
-| `/?scanner=<workspace>` | Organizer events in an explicit local workspace |
-| `/start` | Explicit app launch and safe workspace selection |
-| `/` and `/welcome`     | Read-only product website                                                              |
-| `/events/new`          | Create event and local organizer key                                                   |
-| `/events/<event UUID>` | Guests, signed tickets, scanner provisioning/enrollment/revocation and guarded editing |
-| `/scan`                | Event-package import and prepared events                                               |
-| `/scan/<event UUID>`   | Authorized ticket admission, local trusted totals, evidence and authenticated sync     |
-| `/dev/workbench`       | Clearly labeled synthetic Phase 1 experiment, retaining unsigned v1 exchange           |
+| Route                   | Purpose                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `/?scanner=<workspace>` | Organizer events in an explicit local workspace                                        |
+| `/start`                | Explicit app launch and safe workspace selection                                       |
+| `/` and `/welcome`      | Read-only product website                                                              |
+| `/events/new`           | Create event and local organizer key                                                   |
+| `/events/<event UUID>`  | Guests, signed tickets, scanner provisioning/enrollment/revocation and guarded editing |
+| `/scan`                 | Event-package import and prepared events                                               |
+| `/scan/<event UUID>`    | Authorized ticket admission, local trusted totals, evidence and authenticated sync     |
+| `/dev/workbench`        | Clearly labeled synthetic Phase 1 experiment, retaining unsigned v1 exchange           |
 
 The public `/` and `/welcome` routes do not open application storage. **Open app** uses `/start`: it selects the sole existing workspace, asks when several exist, or chooses fresh main only after a successful empty inventory. Operational links retain their explicit workspace. **Device help → Technical details** shows origin/database/build and saved-workspace discovery. Device help also offers storage-retention help and a records backup that excludes private signing keys. A scanner-only event does not appear as an organizer event.
 

@@ -48,11 +48,13 @@ test('website explains the workflow, switches roles, pauses motion and works off
     .getByRole('button', { name: 'Prepare the entrances', exact: true })
     .click();
   await expect(page.locator('.journey-picture img')).toBeVisible();
-  expect(
-    await page
-      .locator('.journey-picture img')
-      .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
-  ).toBe(true);
+  await expect
+    .poll(() =>
+      page
+        .locator('.journey-picture img')
+        .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
+    )
+    .toBe(true);
   expect(await page.evaluate(() => indexedDB.databases())).toEqual([]);
 });
 
